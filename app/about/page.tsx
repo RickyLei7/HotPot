@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     description:
       "Centre Street Japanese HotPot serves personal hot pot, $28.99 AYCE, Taiwanese snacks, rice and noodle bowls, and milk tea in Calgary.",
     url: "https://centrestjhotpot.ca/about/",
-    images: ["/assets/soup-lineup.webp"],
+    images: ["/assets/dish-sukiyaki-1024-perf.webp"],
   },
 };
 

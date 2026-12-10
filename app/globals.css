@@ -948,8 +948,7 @@ body.poster-open { overflow: hidden; }
 
 .about-section {
   background:
-    linear-gradient(90deg, rgba(127, 23, 22, 0.94), rgba(31, 22, 17, 0.96)),
-    url("/assets/soup-lineup-1024.webp") center / cover;
+    linear-gradient(90deg, rgba(127, 23, 22, 0.94), rgba(31, 22, 17, 0.96));
   display: grid;
   gap: clamp(24px, 4vw, 48px);
   grid-template-columns: minmax(260px, 0.72fr) minmax(520px, 1.28fr);
@@ -1329,8 +1328,7 @@ body.poster-open { overflow: hidden; }
 
 .visit {
   background:
-    linear-gradient(90deg, rgba(18, 13, 11, 0.93), rgba(18, 13, 11, 0.82)),
-    url("/assets/snack-lineup.webp") center / cover;
+    linear-gradient(90deg, rgba(18, 13, 11, 0.93), rgba(18, 13, 11, 0.82));
 }
 
 .visit-grid {
@@ -1433,8 +1431,7 @@ body.poster-open { overflow: hidden; }
 .page-hero {
   align-items: center;
   background:
-    linear-gradient(90deg, rgba(18, 13, 11, 0.94), rgba(127, 23, 22, 0.78)),
-    url("/assets/soup-lineup-1024.webp") center / cover;
+    linear-gradient(90deg, rgba(18, 13, 11, 0.94), rgba(127, 23, 22, 0.78));
   display: grid;
   min-height: 52vh;
 }
@@ -1447,14 +1444,12 @@ body.poster-open { overflow: hidden; }
 
 .faq-page-hero {
   background:
-    linear-gradient(90deg, rgba(18, 13, 11, 0.94), rgba(31, 22, 17, 0.82)),
-    url("/assets/snack-lineup.webp") center / cover;
+    linear-gradient(90deg, rgba(18, 13, 11, 0.94), rgba(31, 22, 17, 0.82));
 }
 
 .contact-page-hero {
   background:
-    linear-gradient(90deg, rgba(18, 13, 11, 0.94), rgba(127, 23, 22, 0.78)),
-    url("/assets/hero-beef-noodle.webp") center / cover;
+    linear-gradient(90deg, rgba(18, 13, 11, 0.94), rgba(127, 23, 22, 0.78));
 }
 
 .guide-page-hero {
@@ -1686,10 +1681,11 @@ body.poster-open { overflow: hidden; }
   min-height: 64vh;
   padding: clamp(42px, 7vw, 88px) clamp(18px, 5vw, 76px);
 }
+.localized-hero-text-only { grid-template-columns: 1fr; min-height: auto; }
 .localized-hero-copy { max-width: 760px; }
 .localized-hero h1 { font-size: clamp(2.8rem, 5.8vw, 5.8rem); }
 .localized-hero-media { justify-self: end; max-width: 560px; width: 100%; }
-.localized-hero-media img { aspect-ratio: 4 / 3; border: 1px solid rgba(246, 201, 76, 0.52); border-radius: 8px; box-shadow: 0 22px 60px rgba(0, 0, 0, 0.35); object-fit: cover; width: 100%; }
+.localized-hero-media img { height: auto; border: 1px solid rgba(246, 201, 76, 0.52); border-radius: 8px; box-shadow: 0 22px 60px rgba(0, 0, 0, 0.35); width: 100%; }
 .localized-section { padding-bottom: clamp(42px, 6vw, 78px); padding-top: clamp(42px, 6vw, 78px); }
 .localized-section h2, .localized-faq h2 { color: var(--ink); }
 .localized-copy { font-size: clamp(1.02rem, 1.7vw, 1.18rem); line-height: 1.8; max-width: 900px; }
@@ -1804,8 +1800,7 @@ body.poster-open { overflow: hidden; }
 
   .about-section {
     background:
-      linear-gradient(180deg, rgba(127, 23, 22, 0.94), rgba(31, 22, 17, 0.94)),
-      url("/assets/hero-beef-noodle.webp") right top / 640px auto no-repeat;
+      linear-gradient(180deg, rgba(127, 23, 22, 0.94), rgba(31, 22, 17, 0.94));
   }
 
   .about-intro {
@@ -3171,10 +3166,10 @@ section, #combo-specials, #hotpot-set, #soup-bases, #rice-noodles, #drinks, #app
     border-color: var(--gold);
   }
   .page-hero:not(.menu-page-hero):not(.guide-page-hero):not(.faq-page-hero):not(.contact-page-hero) {
-    background-image: linear-gradient(90deg, rgba(18, 13, 11, 0.94), rgba(127, 23, 22, 0.78)), url("/assets/soup-lineup-640.webp");
+    background-image: linear-gradient(90deg, rgba(18, 13, 11, 0.94), rgba(127, 23, 22, 0.78));
   }
   .about-section {
-    background-image: linear-gradient(90deg, rgba(127, 23, 22, 0.94), rgba(31, 22, 17, 0.96)), url("/assets/soup-lineup-640.webp");
+    background-image: linear-gradient(90deg, rgba(127, 23, 22, 0.94), rgba(31, 22, 17, 0.96));
   }
   .guide-page-hero {
     background-image: linear-gradient(90deg, rgba(18, 13, 11, 0.94), rgba(127, 23, 22, 0.72)), url("/assets/dish-sukiyaki-768.webp");

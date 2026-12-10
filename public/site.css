@@ -339,8 +339,7 @@ body.poster-open { overflow: hidden; }
 .modal-close:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .about-section {
   background:
-    linear-gradient(90deg, rgba(127, 23, 22, 0.94), rgba(31, 22, 17, 0.96)),
-    url("assets/soup-lineup-1024.webp") center / cover;
+    linear-gradient(90deg, rgba(127, 23, 22, 0.94), rgba(31, 22, 17, 0.96));
   display: grid;
   gap: clamp(24px, 4vw, 48px);
   grid-template-columns: minmax(260px, 0.72fr) minmax(520px, 1.28fr);
@@ -409,7 +408,7 @@ body.poster-open { overflow: hidden; }
 .menu-download-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
 .menu-images a { background: #fff; border-radius: 8px; box-shadow: 0 20px 55px rgba(42, 19, 15, 0.2); max-height: 560px; overflow: hidden; position: relative; }
 .menu-images img { height: min(52vw, 560px); object-fit: cover; object-position: top; width: 100%; }
-.visit { background: linear-gradient(90deg, rgba(18, 13, 11, 0.93), rgba(18, 13, 11, 0.82)), url("assets/snack-lineup.webp") center / cover; }
+.visit { background: linear-gradient(90deg, rgba(18, 13, 11, 0.93), rgba(18, 13, 11, 0.82)); }
 .visit-grid { margin-bottom: 28px; }
 .visit-grid a { color: var(--red); font-weight: 850; }
 .social-follow { align-items: center; background: rgba(255, 248, 234, 0.94); border: 1px solid rgba(246, 201, 76, 0.36); border-left: 5px solid var(--gold); border-radius: 8px; color: var(--ink); display: grid; gap: 18px; grid-template-columns: minmax(260px, 0.82fr) minmax(320px, 1.18fr); padding: clamp(20px, 3vw, 28px); }
@@ -423,10 +422,10 @@ body.poster-open { overflow: hidden; }
 .social-threads .social-icon { background: #fff; color: #111; font-family: Arial, Helvetica, sans-serif; font-size: 1rem; }
 .social-tiktok .social-icon { background: #010101; color: #25f4ee; font-family: Arial, Helvetica, sans-serif; font-size: 1.05rem; text-shadow: 1px 1px 0 #fe2c55; }
 .social-red .social-icon { background: #c91431; color: #fff; }
-.page-hero { align-items: center; background: linear-gradient(90deg, rgba(18, 13, 11, 0.94), rgba(127, 23, 22, 0.78)), url("assets/soup-lineup-1024.webp") center / cover; display: grid; min-height: 52vh; }
+.page-hero { align-items: center; background: linear-gradient(90deg, rgba(18, 13, 11, 0.94), rgba(127, 23, 22, 0.78)); display: grid; min-height: 52vh; }
 .menu-page-hero { background: linear-gradient(90deg, rgba(18, 13, 11, 0.94), rgba(127, 23, 22, 0.74)), url("assets/dish-sukiyaki-1024-perf.webp") center / cover; }
-.faq-page-hero { background: linear-gradient(90deg, rgba(18, 13, 11, 0.94), rgba(31, 22, 17, 0.82)), url("assets/snack-lineup.webp") center / cover; }
-.contact-page-hero { background: linear-gradient(90deg, rgba(18, 13, 11, 0.94), rgba(127, 23, 22, 0.78)), url("assets/hero-beef-noodle.webp") center / cover; }
+.faq-page-hero { background: linear-gradient(90deg, rgba(18, 13, 11, 0.94), rgba(31, 22, 17, 0.82)); }
+.contact-page-hero { background: linear-gradient(90deg, rgba(18, 13, 11, 0.94), rgba(127, 23, 22, 0.78)); }
 .guide-page-hero { background: linear-gradient(90deg, rgba(18, 13, 11, 0.94), rgba(127, 23, 22, 0.72)), url("assets/dish-sukiyaki-1024-perf.webp") center / cover; }
 .content-section { background: var(--paper); color: var(--ink); }
 .guide-layout { display: grid; gap: 22px; grid-template-columns: minmax(0, 1fr) minmax(280px, 420px); }
@@ -557,10 +556,11 @@ body.poster-open { overflow: hidden; }
 .ayce-reserve-actions { display: flex; flex: 0 0 auto; gap: 10px; }
 .ayce-reserve-strip .primary-action { background: var(--ink); color: var(--cream); }
 .localized-hero { align-items: center; background: linear-gradient(90deg, rgba(18, 13, 11, 0.97), rgba(95, 19, 16, 0.88)); display: grid; gap: clamp(28px, 5vw, 70px); grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr); min-height: 64vh; padding: clamp(42px, 7vw, 88px) clamp(18px, 5vw, 76px); }
+.localized-hero-text-only { grid-template-columns: 1fr; min-height: auto; }
 .localized-hero-copy { max-width: 760px; }
 .localized-hero h1 { font-size: clamp(2.8rem, 5.8vw, 5.8rem); }
 .localized-hero-media { justify-self: end; max-width: 560px; width: 100%; }
-.localized-hero-media img { aspect-ratio: 4 / 3; border: 1px solid rgba(246, 201, 76, 0.52); border-radius: 8px; box-shadow: 0 22px 60px rgba(0, 0, 0, 0.35); object-fit: cover; width: 100%; }
+.localized-hero-media img { height: auto; border: 1px solid rgba(246, 201, 76, 0.52); border-radius: 8px; box-shadow: 0 22px 60px rgba(0, 0, 0, 0.35); width: 100%; }
 .localized-section { padding-bottom: clamp(42px, 6vw, 78px); padding-top: clamp(42px, 6vw, 78px); }
 .localized-section h2, .localized-faq h2 { color: var(--ink); }
 .localized-copy { font-size: clamp(1.02rem, 1.7vw, 1.18rem); line-height: 1.8; max-width: 900px; }
@@ -610,7 +610,7 @@ body.poster-open { overflow: hidden; }
   .ayce-hero { gap: 24px; padding-bottom: 28px; padding-top: 30px; }
   .ayce-hero-poster { justify-self: center; max-width: 420px; width: min(100%, 360px); }
   .hero-plate { max-height: 560px; }
-  .about-section { background: linear-gradient(180deg, rgba(127, 23, 22, 0.94), rgba(31, 22, 17, 0.94)), url("assets/hero-beef-noodle.webp") right top / 640px auto no-repeat; }
+  .about-section { background: linear-gradient(180deg, rgba(127, 23, 22, 0.94), rgba(31, 22, 17, 0.94)); }
   .about-intro { position: static; }
   .about-highlight-grid { grid-template-columns: repeat(2, 1fr); }
   .quick-info, .dish-showcase, .set-grid, .recommendation-grid, .weekly-picks-grid, .visit-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1521,10 +1521,10 @@ section, #combo-specials, #hotpot-set, #soup-bases, #rice-noodles, #drinks, #app
     border-color: var(--gold);
   }
   .page-hero:not(.menu-page-hero):not(.guide-page-hero):not(.faq-page-hero):not(.contact-page-hero) {
-    background-image: linear-gradient(90deg, rgba(18, 13, 11, 0.94), rgba(127, 23, 22, 0.78)), url("assets/soup-lineup-640.webp");
+    background-image: linear-gradient(90deg, rgba(18, 13, 11, 0.94), rgba(127, 23, 22, 0.78));
   }
   .about-section {
-    background-image: linear-gradient(90deg, rgba(127, 23, 22, 0.94), rgba(31, 22, 17, 0.96)), url("assets/soup-lineup-640.webp");
+    background-image: linear-gradient(90deg, rgba(127, 23, 22, 0.94), rgba(31, 22, 17, 0.96));
   }
   .guide-page-hero {
     background-image: linear-gradient(90deg, rgba(18, 13, 11, 0.94), rgba(127, 23, 22, 0.72)), url("assets/dish-sukiyaki-768.webp");

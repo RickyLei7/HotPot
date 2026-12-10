@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     description:
       "Calgary hot pot dining options: $28.99 AYCE, $19.99 personal hot pot, menu, hours, address and online booking at Centre Street Japanese HotPot.",
     url: "https://centrestjhotpot.ca/restaurant-info/",
-    images: ["/assets/hero-beef-noodle.webp"],
+    images: ["/assets/brand-logo-wide.webp"],
   },
 };
 

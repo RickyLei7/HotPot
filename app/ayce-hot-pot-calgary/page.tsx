@@ -273,21 +273,21 @@ export default function AyceHotPotCalgaryPage() {
         </div>
         <div className="weekly-picks-grid">
           <article>
-            <img src="/assets/ayce-signature-fried-chicken-2026-09-21-320.webp" srcSet="/assets/ayce-signature-fried-chicken-2026-08-18-160.webp 160w, /assets/ayce-signature-fried-chicken-2026-09-21-320.webp 224w, /assets/ayce-signature-fried-chicken-2026-08-18-320.webp 320w, /assets/ayce-signature-fried-chicken-2026-08-18-640.webp 640w" sizes="(max-width: 560px) 112px, (max-width: 1100px) 50vw, 33vw" alt="Signature Taiwanese fried chicken for AYCE snack upgrade" width="640" height="360" loading="lazy" decoding="async" />
+            <img src="/assets/ayce-signature-fried-chicken-2026-09-21-320.webp" srcSet="/assets/ayce-signature-fried-chicken-2026-08-18-160.webp 160w, /assets/ayce-signature-fried-chicken-2026-09-21-224.webp 224w, /assets/ayce-signature-fried-chicken-2026-08-18-320.webp 320w, /assets/ayce-signature-fried-chicken-2026-08-18-640.webp 640w" sizes="(max-width: 560px) 112px, (max-width: 1100px) 50vw, 33vw" alt="Signature Taiwanese fried chicken for AYCE snack upgrade" width="640" height="360" loading="lazy" decoding="async" />
             <div>
               <h3>Signature Taiwanese Fried Chicken</h3>
               <p>Hot, crispy, and made to order as part of the AYCE snack upgrade.</p>
             </div>
           </article>
           <article>
-            <img src="/assets/ayce-takoyaki-224.webp" srcSet="/assets/ayce-takoyaki-160.webp 160w, /assets/ayce-takoyaki-224.webp 224w, /assets/ayce-takoyaki-320.webp 320w, /assets/ayce-takoyaki-640.webp 640w, /assets/ayce-takoyaki.webp 900w" sizes="(max-width: 560px) 112px, (max-width: 1100px) 50vw, 33vw" alt="Takoyaki for AYCE snack upgrade in Calgary" width="900" height="1125" loading="lazy" decoding="async" />
+            <img src="/assets/table-menu/takoyaki-320.webp" srcSet="/assets/table-menu/takoyaki-320.webp 320w, /assets/table-menu/takoyaki-640.webp 640w" sizes="(max-width: 560px) 112px, (max-width: 1100px) 50vw, 33vw" alt="Takoyaki for AYCE snack upgrade in Calgary" width="320" height="240" loading="lazy" decoding="async" />
             <div>
               <h3>Takoyaki</h3>
               <p>Six-piece takoyaki with sauce and bonito flakes.</p>
             </div>
           </article>
           <article>
-            <img src="/assets/ayce-snack-duo-224.webp" srcSet="/assets/ayce-snack-duo-160.webp 160w, /assets/ayce-snack-duo-224.webp 224w, /assets/ayce-snack-duo-320.webp 320w, /assets/ayce-snack-duo-640.webp 640w, /assets/ayce-snack-duo.webp 900w" sizes="(max-width: 560px) 112px, (max-width: 1100px) 50vw, 33vw" alt="AYCE snack duo with fried chicken and takoyaki" width="900" height="1125" loading="lazy" decoding="async" />
+            <img src="/assets/ayce-snacks/crispy-chicken-cutlet-320.webp" srcSet="/assets/ayce-snacks/crispy-chicken-cutlet-200.webp 200w, /assets/ayce-snacks/crispy-chicken-cutlet-320.webp 320w" sizes="(max-width: 560px) 112px, (max-width: 1100px) 50vw, 33vw" alt="Crispy chicken cutlet" width="320" height="220" loading="lazy" decoding="async" />
             <div>
               <h3>More snack choices</h3>
               <p>Crispy chicken cutlet, golden fried buns, and crispy squid legs are also available.</p>

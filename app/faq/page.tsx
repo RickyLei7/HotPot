@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     description:
       "Plan your visit to Centre Street Japanese HotPot: $28.99 AYCE, $19.99 personal hot pot, kids prices, soup bases, hours, directions and online booking.",
     url: "https://centrestjhotpot.ca/faq/",
-    images: ["/assets/snack-lineup.webp"],
+    images: ["/assets/dish-spicy-640-perf.webp"],
   },
 };
 

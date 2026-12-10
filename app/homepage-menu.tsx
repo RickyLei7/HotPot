@@ -25,8 +25,8 @@ export function HomepageMenu({ language }: { language: HomepageLanguage }) {
         { href: "/ayce-hot-pot-calgary/", label: "All-You-Can-Eat Hot Pot Calgary" },
       ];
   const snackImages = [
-    { src: "/assets/ayce-signature-fried-chicken-2026-09-21-320.webp", srcSet: "/assets/ayce-signature-fried-chicken-2026-09-21-224.webp 224w, /assets/ayce-signature-fried-chicken-2026-09-21-320.webp 320w, /assets/ayce-signature-fried-chicken-2026-09-21-480.webp 480w" },
-    { src: "/assets/ayce-takoyaki-2026-09-21-320.webp", srcSet: "/assets/ayce-takoyaki-2026-09-21-224.webp 224w, /assets/ayce-takoyaki-2026-09-21-320.webp 320w" },
+    { src: "/assets/ayce-signature-fried-chicken-2026-09-21-320.webp", srcSet: "/assets/ayce-signature-fried-chicken-2026-09-21-224.webp 224w, /assets/ayce-signature-fried-chicken-2026-09-21-320.webp 320w, /assets/ayce-signature-fried-chicken-2026-09-21-480.webp 480w", height: 180 },
+    { src: "/assets/table-menu/takoyaki-320.webp", srcSet: "/assets/table-menu/takoyaki-320.webp 320w, /assets/table-menu/takoyaki-640.webp 640w", height: 240 },
     { src: "/assets/ayce-snacks/crispy-chicken-cutlet-320.webp", srcSet: "/assets/ayce-snacks/crispy-chicken-cutlet-200.webp 200w, /assets/ayce-snacks/crispy-chicken-cutlet-320.webp 320w" },
     { src: "/assets/ayce-snacks/golden-fried-buns-320.webp", srcSet: "/assets/ayce-snacks/golden-fried-buns-200.webp 200w, /assets/ayce-snacks/golden-fried-buns-320.webp 320w" },
     { src: "/assets/ayce-snacks/crispy-squid-legs-320.webp", srcSet: "/assets/ayce-snacks/crispy-squid-legs-200.webp 200w, /assets/ayce-snacks/crispy-squid-legs-320.webp 320w" },
@@ -71,7 +71,7 @@ export function HomepageMenu({ language }: { language: HomepageLanguage }) {
         <div className="snack-showcase">
           {content.ayce.snackNames.map((name, index) => (
             <article className={index === 0 ? "snack-card is-featured" : "snack-card"} key={name}>
-              <img src={snackImages[index].src} srcSet={snackImages[index].srcSet} sizes="(max-width: 760px) calc((100vw - 42px) / 2), (max-width: 1100px) calc((100vw - 74px) / 4), 220px" alt={name} width="320" height="220" loading="lazy" decoding="async" />
+              <img src={snackImages[index].src} srcSet={snackImages[index].srcSet} sizes="(max-width: 760px) calc((100vw - 42px) / 2), (max-width: 1100px) calc((100vw - 74px) / 4), 220px" alt={name} width="320" height={snackImages[index].height ?? 220} loading="lazy" decoding="async" />
               <h3>{name}</h3>
             </article>
           ))}

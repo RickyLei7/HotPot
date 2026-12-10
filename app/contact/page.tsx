@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     description:
       "Book online or call Centre Street Japanese HotPot in Calgary for reservations, group dining, today's availability, address, hours, and directions.",
     url: "https://centrestjhotpot.ca/contact/",
-    images: ["/assets/hero-beef-noodle.webp"],
+    images: ["/assets/brand-logo-wide.webp"],
   },
 };
 

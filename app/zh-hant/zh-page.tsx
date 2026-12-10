@@ -18,6 +18,7 @@ export type ZhPageData = {
   h1: string;
   lead: string;
   image: string;
+  showHeroImage?: boolean;
   imageSrcSet?: string;
   imageSizes?: string;
   imageMobile?: string;
@@ -130,19 +131,20 @@ function schemaFor(data: ZhPageData) {
 }
 
 export function ZhPage({ data }: { data: ZhPageData }) {
+  const showHeroImage = data.path !== "/zh-hant/menu/" && data.showHeroImage !== false;
   return (
     <main id="top">
       {data.path === "/zh-hant/menu/" && <link rel="preload" as="image" href="/assets/dish-sukiyaki-540-menu.webp" media="(max-width: 760px)" fetchPriority="high" />}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFor(data)) }} />
       <SiteNav currentPath={data.path} language="zh-Hant" />
-      <section className={`localized-hero${data.path === "/zh-hant/menu/" ? " menu-page-hero" : ""}`}>
+      <section className={`localized-hero${data.path === "/zh-hant/menu/" ? " menu-page-hero" : !showHeroImage ? " localized-hero-text-only" : ""}`}>
         <div className="localized-hero-copy">
           <p className="eyebrow">{data.eyebrow}</p><h1>{data.path === "/zh-hant/ayce-hot-pot-calgary/" ? data.h1.split(" ").map((unit, index) => <span key={unit}>{index > 0 ? " " : ""}<span className="heading-unit">{unit}</span></span>) : data.h1}</h1><p className="hero-text">{data.lead}</p>
           {data.path === "/zh-hant/menu/" ? <nav className="menu-quick-links" aria-label="菜單分類">{data.sections.map(section => <a href={`#${section.id}`} key={section.id}>{section.navLabel}</a>)}</nav> : null}
           {data.path === "/zh-hant/menu/" ? <aside className="table-menu-notice" data-table-menu-notice aria-label="店內點單說明"><strong>菜單僅供查看</strong><span>請向服務員點單。</span></aside> : null}
           <div className="hero-actions">{data.actions.map((action) => <a className={action.style} href={action.href} key={action.label}>{action.label}</a>)}</div>
         </div>
-        {data.path !== "/zh-hant/menu/" && (
+        {showHeroImage && (
           data.imageFull && data.imageActionLabel ? (
             <a className="localized-hero-media poster-thumbnail" href="#localized-menu-poster" aria-label={data.imageActionLabel}>
               <picture>
@@ -153,7 +155,7 @@ export function ZhPage({ data }: { data: ZhPageData }) {
             </a>
           ) : (
             <div className="localized-hero-media">
-              <img src={data.image} srcSet={data.imageSrcSet} sizes={data.imageSizes} alt={data.imageAlt} width="900" height="675" fetchPriority="high" decoding="async" />
+              <img src={data.image} srcSet={data.imageSrcSet} sizes={data.imageSizes} alt={data.imageAlt} width="1024" height="910" fetchPriority="high" decoding="async" />
             </div>
           )
         )}

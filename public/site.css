@@ -1216,6 +1216,13 @@ a.beef-noodle-feature-media {
   text-underline-offset: 3px;
 }
 
+.homepage-visit .visit-grid a.primary-action {
+  color: var(--ink);
+  margin-top: 12px;
+  padding-inline: 18px;
+  text-decoration: none;
+}
+
 .homepage-visit .social-follow {
   margin: 28px auto 0;
   max-width: 1400px;

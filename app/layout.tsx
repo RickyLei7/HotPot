@@ -16,9 +16,9 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://centrestjhotpot.ca"),
-  title: "Calgary Hot Pot | Centre Street Japanese HotPot",
+  title: "Japanese Hot Pot in Calgary | $28.99 AYCE at Centre Street",
   description:
-    "Choose $28.99 all-you-can-eat hot pot with broth included or a $19.99 personal hot pot. Pick from 15 soup bases. View the menu and book online.",
+    "All-you-can-eat hot pot in Calgary for $28.99 per person. Choose one of 15 broths for your own pot, or try a $19.99 personal set. See the menu and book online.",
   robots: {
     index: true,
     follow: true,
@@ -39,9 +39,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Calgary Hot Pot | Centre Street Japanese HotPot",
+    title: "Japanese Hot Pot in Calgary | $28.99 AYCE at Centre Street",
     description:
-      "Choose $28.99 all-you-can-eat hot pot with broth included or a $19.99 personal hot pot. Pick from 15 soup bases. View the menu and book online.",
+      "All-you-can-eat hot pot in Calgary for $28.99 per person. Choose one of 15 broths for your own pot, or try a $19.99 personal set. See the menu and book online.",
     url: "https://centrestjhotpot.ca/",
     siteName: "Centre Street Japanese HotPot",
     images: ["/assets/dish-sukiyaki.webp"],
@@ -49,9 +49,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Calgary Hot Pot | Centre Street Japanese HotPot",
+    title: "Japanese Hot Pot in Calgary | $28.99 AYCE at Centre Street",
     description:
-      "Choose $28.99 all-you-can-eat hot pot with broth included or a $19.99 personal hot pot. Pick from 15 soup bases. View the menu and book online.",
+      "All-you-can-eat hot pot in Calgary for $28.99 per person. Choose one of 15 broths for your own pot, or try a $19.99 personal set. See the menu and book online.",
     images: ["/assets/dish-sukiyaki.webp"],
   },
   icons: {
@@ -75,7 +75,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <Script src="/language-routes.js?v=20260813-bilingual" strategy="afterInteractive" />
-        <Script src="/site-events.js?v=20261211-menu-zoom" strategy="afterInteractive" />
+        <Script src="/site-events.js?v=20261211-menu-booking" strategy="afterInteractive" />
         {children}
         <DiningAssistant />
         <a className="reserve-sticky reserve-sticky-book" href="https://reservation.centrestjhotpot.ca/book" data-track-label="online_booking" aria-haspopup="dialog" data-reservation-launcher>

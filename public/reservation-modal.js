@@ -80,6 +80,7 @@ function loadFrame(current) {
     if (modal !== current || current.ready) return;
     current.loading.hidden = true;
     current.problem.hidden = false;
+    window.dispatchEvent(new Event("hotpot:booking_load_timeout"));
   }, 15_000);
 }
 
@@ -127,6 +128,7 @@ export function openReservationModal({ trigger, language = "en", attribution = {
     discard: root.querySelector("[data-reservation-discard]"),
     dirty: false,
     ready: false,
+    started: false,
     timeout: 0,
     embedUrl,
   };
@@ -141,11 +143,17 @@ export function openReservationModal({ trigger, language = "en", attribution = {
     if (!isTrustedMessage(event, frame)) return;
     const data = event.data;
     if (data.type === "booking:ready") {
+      if (current.ready) return;
       current.ready = true;
       current.loading.hidden = true;
       window.clearTimeout(current.timeout);
+      window.dispatchEvent(new Event("hotpot:booking_form_ready"));
     } else if (data.type === "booking:dirty" && typeof data.dirty === "boolean") {
       current.dirty = data.dirty;
+      if (data.dirty && !current.started && !current.completed) {
+        current.started = true;
+        window.dispatchEvent(new Event("hotpot:booking_form_started"));
+      }
     } else if (data.type === "booking:completed" && (data.status === "confirmed" || data.status === "pending")) {
       current.dirty = false;
       // One result per opened form, even if the iframe repeats its success message.

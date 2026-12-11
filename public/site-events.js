@@ -410,6 +410,7 @@
 
   function getLocation(link) {
     if (link.classList && link.classList.contains("reserve-sticky")) return "sticky_reserve";
+    if (link.classList && link.classList.contains("poster-book")) return "menu_preview";
     var section = link.closest && link.closest("section");
     if (section) return cleanValue(section.id || section.className.split(/\s+/)[0] || "section", 60);
     var nav = link.closest && link.closest("nav");
@@ -531,7 +532,7 @@
     lastBookingLink = link;
     var returnTrigger = link.closest("[data-dining-helper]") ? document.querySelector("[data-chat-launcher]") || link : link;
     document.dispatchEvent(new Event("hotpot:booking-opening"));
-    if (!reservationModalPromise) reservationModalPromise = import("/reservation-modal.js?v=20261029-iphone");
+    if (!reservationModalPromise) reservationModalPromise = import("/reservation-modal.js?v=20261211-progress");
     reservationModalPromise.then(function (module) {
       module.openReservationModal({ trigger: returnTrigger, language: pageLanguage(), attribution: bookingAttribution() });
     }).catch(function () {
@@ -539,12 +540,22 @@
     });
   }
 
-  document.querySelectorAll("a[href]").forEach(function (link) {
-    if (!isBookingLink(link)) return;
+  function prepareBookingLink(link) {
     link.href = attributedBookingUrl();
     link.setAttribute("data-track-label", "online_booking");
     link.setAttribute("aria-haspopup", "dialog");
     link.setAttribute("data-reservation-launcher", "");
+  }
+
+  document.querySelectorAll("a[href]").forEach(function (link) {
+    if (isBookingLink(link)) prepareBookingLink(link);
+  });
+
+  // Diagnostics go only to GA4. They never count as leads or reservations.
+  ["booking_form_ready", "booking_form_started", "booking_load_timeout"].forEach(function (name) {
+    window.addEventListener("hotpot:" + name, function () {
+      if (lastBookingLink) sendEvent(name, lastBookingLink, { send_to: measurementId });
+    });
   });
 
   window.addEventListener("hotpot:booking-completed", function (event) {
@@ -734,6 +745,14 @@
       zoom.type = "button";
       zoom.textContent = zoomIn;
       frame.querySelector(".modal-close").before(zoom);
+      if (frame.closest(".poster-modal").id !== "beef-noodle-story-image") {
+        var book = document.createElement("a");
+        book.className = "poster-book";
+        book.textContent = pageLanguage() === "zh-Hant" ? "網上訂位" : "Book Online";
+        prepareBookingLink(book);
+        zoom.before(book);
+        frame.classList.add("has-booking");
+      }
 
       function toggleZoom(event) {
         var bounds = image.getBoundingClientRect();
@@ -787,7 +806,8 @@
     });
     document.addEventListener("keydown", function (event) {
       var modal = activeModal();
-      if (!modal) return;
+      // The booking dialog owns focus and Escape until the guest returns to the menu.
+      if (!modal || document.querySelector("[data-reservation-dialog]")) return;
       if (event.key === "Tab") {
         var controls = modal.querySelectorAll(".poster-frame a[href], .poster-frame button:not([disabled]), .poster-viewport");
         if (!controls.length) return;

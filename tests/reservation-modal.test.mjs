@@ -131,6 +131,25 @@ test("online booking opens a safe same-page dialog while phone and direct-link f
       await page.keyboard.press(key);
       assert.equal(await page.evaluate(() => Boolean(document.activeElement.closest(".poster-modal"))), true, "menu image keyboard focus stays inside the open dialog");
     }
+    const menuBook = page.locator(".poster-modal:target .poster-book");
+    assert.equal(new URL(await menuBook.getAttribute("href")).searchParams.get("campaignName"), "test");
+    await menuBook.click();
+    await page.waitForFunction(() => window.dataLayer.some(entry => entry[1] === "booking_form_ready"));
+    const form = page.frameLocator("[data-reservation-dialog] iframe");
+    await form.locator("#dirty").click();
+    await form.locator("#dirty").click();
+    await page.locator("[data-reservation-close]").focus();
+    await page.keyboard.press("Escape");
+    await page.locator("[data-reservation-discard] button").last().click();
+    assert.equal(await menuBook.evaluate(link => document.activeElement === link), true, "closing booking returns to the menu");
+    const progress = await page.evaluate(() => window.dataLayer
+      .filter(entry => entry[0] === "event" && /^(online_booking|booking_form|generate_lead)/.test(entry[1]))
+      .map(entry => [entry[1], entry[2].cta_location, entry[2].send_to]));
+    assert.deepEqual(progress, [
+      ["online_booking_click", "menu_preview", undefined],
+      ["booking_form_ready", "menu_preview", "G-JN2E0S7E36"],
+      ["booking_form_started", "menu_preview", "G-JN2E0S7E36"],
+    ], "menu booking records each step once and never reports a discarded form as a lead");
     await page.keyboard.press("Escape");
     await page.waitForFunction(() => !document.body.classList.contains("poster-open"));
     assert.equal(await posterTrigger.evaluate(element => element === document.activeElement), true, "closing the menu image restores its trigger focus");

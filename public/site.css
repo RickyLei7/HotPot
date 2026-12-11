@@ -1511,6 +1511,31 @@ a.beef-noodle-feature-media {
   min-height: 44px;
   padding: 8px 12px;
 }
+.poster-frame.has-booking { grid-template-columns: minmax(0, 1fr) auto auto auto; }
+.poster-book {
+  align-items: center;
+  background: var(--gold);
+  border: 1px solid #bc8a12;
+  border-radius: 999px;
+  color: var(--ink);
+  display: inline-flex;
+  font-size: .9rem;
+  font-weight: 800;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  text-align: center;
+  text-decoration: none;
+}
+.poster-book:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+@media (max-width: 560px) {
+  .poster-frame.has-booking { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .poster-frame.has-booking .modal-label { display: none; }
+  .poster-frame.has-booking :is(.poster-book, .poster-zoom, .modal-close) {
+    font-size: .875rem;
+    padding: 8px;
+  }
+}
 .poster-viewport {
   align-self: stretch;
   min-height: 0;

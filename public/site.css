@@ -31,8 +31,7 @@ section { scroll-margin-top: 92px; }
 #combo-specials, #hotpot-set, #soup-bases, #rice-noodles, #drinks, #appetizers, #full-menu { scroll-margin-top: 92px; }
 .site-nav {
   align-items: center;
-  backdrop-filter: blur(18px);
-  background: rgba(18, 13, 11, 0.9);
+  background: var(--background);
   border-bottom: 1px solid rgba(246, 201, 76, 0.28);
   display: grid;
   gap: 16px;
@@ -311,6 +310,7 @@ h3 { font-size: 1.08rem; margin-bottom: 10px; }
 }
 .poster-modal:target { display: flex; opacity: 1; pointer-events: auto; }
 body.poster-open { overflow: hidden; }
+body:has(.homepage-ayce) { background-image: none; }
 .modal-backdrop { background: rgba(0, 0, 0, 0.78); inset: 0; position: absolute; }
 .poster-frame {
   background: var(--paper);
@@ -739,10 +739,20 @@ body.poster-open { overflow: hidden; }
   .combo-copy p:not(.eyebrow) { font-size: 0.98rem; line-height: 1.55; margin: 14px 0 16px; }
   .combo-price-grid article { min-height: 118px; padding: 12px 10px; }
   .combo-price-grid span { font-size: 1.8rem; margin-bottom: 8px; }
-  .combo-price-grid h3 { font-size: 0.92rem; line-height: 1.14; margin-bottom: 8px; }
+  .combo-price-grid h3 { min-height: 2.28em; font-size: 0.92rem; line-height: 1.14; margin-bottom: 8px; }
   .combo-copy .combo-price-grid article p { color: rgba(23, 16, 12, 0.76); font-size: 0.78rem; line-height: 1.22; }
   .combo-promo .combo-poster { display: none; }
-  .combo-promo .combo-poster-link { display: none; }
+  .combo-promo .combo-poster-link { justify-self: center; width: 100%; }
+  .combo-poster-link .poster-open-label {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    max-width: none;
+    min-height: 44px;
+    position: static;
+    transform: none;
+    width: 100%;
+  }
   .about-highlight-grid { gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .about-highlight-grid article { min-height: 0; padding: 12px; }
   .about-highlight-grid h3 { font-size: 0.92rem; line-height: 1.18; margin-bottom: 8px; }
@@ -1481,6 +1491,40 @@ a.beef-noodle-feature-media {
 .poster-frame .modal-label { position: static; align-self: center; }
 .poster-frame .modal-close { position: sticky; top: 0; right: auto; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
 .poster-frame img { grid-column: 1 / -1; display: block; }
+/* Keep the controls in view while a large menu scrolls in both directions. */
+.poster-frame.has-zoom {
+  overflow: hidden;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-rows: auto minmax(0, 1fr);
+  max-height: min(92dvh, 980px);
+  width: 720px;
+}
+.poster-zoom {
+  background: #fff8ea;
+  border: 1px solid var(--red);
+  border-radius: 999px;
+  color: var(--red);
+  cursor: pointer;
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 700;
+  min-height: 44px;
+  padding: 8px 12px;
+}
+.poster-viewport {
+  align-self: stretch;
+  min-height: 0;
+  grid-column: 1 / -1;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.poster-viewport img { cursor: zoom-in; }
+.poster-viewport.is-zoomed img { cursor: zoom-out; max-width: none; width: min(1100px, 300%); }
+.poster-viewport:focus-visible, .poster-zoom:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+@media (max-width: 560px), (max-height: 450px) {
+  .poster-frame { gap: 8px; padding: 8px; }
+  .poster-frame .modal-label { background: none; padding: 0; text-transform: none; }
+}
 
 /* Fluid layouts for narrow windows, folding displays and touch navigation. */
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -1499,6 +1543,7 @@ section, #combo-specials, #hotpot-set, #soup-bases, #rice-noodles, #drinks, #app
 @media (max-width: 560px) {
   .brand-mark img { height: auto; max-height: 40px; max-width: min(34vw, 100%); }
   body { padding-bottom: max(84px, calc(64px + env(safe-area-inset-bottom))); }
+  .dining-chat-ready .reserve-sticky-book { transition: none; }
   body:has(.dining-helper textarea:focus) .reserve-sticky { visibility: hidden; pointer-events: none; }
 }
 @media (max-width: 560px) and (max-height: 650px) {

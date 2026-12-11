@@ -12,7 +12,7 @@ for (const route of ['', 'zh-hant/']) {
   }
 }
 const zhHome = await readFile('public/zh-hant/index.html', 'utf8');
-assert.match(zhHome, /<span class="heading-unit">火鍋自助<\/span>/);
+assert.match(zhHome, /<span class="heading-unit">火鍋吃到飽<\/span>/);
 const data = JSON.parse(await readFile('app/zh-hant/page-data.json', 'utf8')).menu;
 const menu = await readFile('public/zh-hant/menu/index.html', 'utf8');
 const graph = JSON.parse(menu.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];

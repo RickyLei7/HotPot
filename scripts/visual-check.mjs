@@ -39,6 +39,7 @@ const posterCounts = new Map([
   ["/menu/", 3],
   ["/ayce-hot-pot-calgary/", 1],
   ["/zh-hant/", 3],
+  ["/zh-hant/menu/", 2],
   ["/zh-hant/ayce-hot-pot-calgary/", 1],
   ["/google-ads-ayce-hot-pot/", 1],
 ]);
@@ -241,6 +242,7 @@ try {
         const triggers = [...document.querySelectorAll(".poster-thumbnail")];
         const posterResults = [];
         for (const trigger of triggers) {
+          const previousUrl = location.href;
           trigger.click();
           await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
           const modal = document.querySelector(".poster-modal:target");
@@ -252,10 +254,21 @@ try {
               new Promise((resolve) => setTimeout(resolve, 1200)),
             ]);
           }
-          const fullImageLoaded = Boolean(modalImage?.complete && modalImage.naturalWidth > 0 && modalImage.naturalHeight > 0);
+          const fullImageLoaded = Boolean(modalImage?.complete && !modalImage.dataset.fullSrc && modalImage.naturalWidth > 0 && modalImage.naturalHeight > 0);
+          const viewport = modal?.querySelector(".poster-viewport");
+          const zoom = modal?.querySelector(".poster-zoom");
+          zoom?.click();
+          const zoomWorks = Boolean(viewport && viewport.scrollWidth > viewport.clientWidth &&
+            viewport.clientHeight > 0 && viewport.getBoundingClientRect().bottom <= innerHeight);
+          zoom?.click();
+          const fitsAgain = Boolean(viewport && viewport.scrollWidth === viewport.clientWidth);
           document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
           await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-          posterResults.push({ opened, fullImageLoaded, closedWithEscape: !document.querySelector(".poster-modal:target") });
+          posterResults.push({
+            opened, fullImageLoaded, zoomWorks, fitsAgain,
+            closedWithEscape: !document.querySelector(".poster-modal:target"),
+            restored: location.href === previousUrl && document.activeElement === trigger,
+          });
         }
         return { triggerCount: triggers.length, posterResults };
       });
@@ -311,6 +324,8 @@ try {
       posterInteraction.posterResults.forEach((poster, index) => {
         if (!poster.opened) routeFailures.push(`poster ${index + 1} did not open`);
         if (!poster.fullImageLoaded) routeFailures.push(`poster ${index + 1} full image did not load`);
+        if (!poster.zoomWorks || !poster.fitsAgain) routeFailures.push(`poster ${index + 1} did not zoom and fit within the screen`);
+        if (!poster.restored) routeFailures.push(`poster ${index + 1} did not restore the previous URL and focus`);
         if (!poster.closedWithEscape) routeFailures.push(`poster ${index + 1} did not close with Escape`);
       });
       if (["/", "/zh-hant/"].includes(pathname)) {

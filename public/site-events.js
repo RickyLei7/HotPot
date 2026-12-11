@@ -679,6 +679,77 @@
 
   function setupPosterModals() {
     var lastTrigger = null;
+    var returnY = 0;
+    var zoomIn = pageLanguage() === "zh-Hant" ? "放大" : "Zoom in";
+    var zoomOut = pageLanguage() === "zh-Hant" ? "縮小" : "Zoom out";
+
+    // Without JavaScript the menu cards still link straight to the original JPGs.
+    function setupMenuLinks() {
+      document.querySelectorAll("a[data-poster-id]").forEach(function (link) {
+        var id = link.dataset.posterId;
+        if (!document.getElementById(id)) return;
+        link.href = "#" + id;
+        link.removeAttribute("target");
+        link.classList.add("poster-thumbnail");
+        link.setAttribute("aria-haspopup", "dialog");
+      });
+    }
+    setupMenuLinks();
+    document.addEventListener("hotpot:page-ready", setupMenuLinks);
+
+    function preparePoster(modal) {
+      var frame = modal.querySelector(".poster-frame");
+      var image = frame.querySelector("img");
+      if (!image) return;
+      var viewport = frame.querySelector(".poster-viewport");
+      if (!viewport) {
+        setupZoom(frame, image);
+      } else {
+        viewport.classList.remove("is-zoomed");
+        viewport.scrollTop = viewport.scrollLeft = 0;
+        frame.querySelector(".poster-zoom").textContent = zoomIn;
+      }
+      var full = image.dataset.fullSrc;
+      if (!full) return;
+      var preview = image.src;
+      image.addEventListener("error", function () {
+        image.src = preview;
+        image.dataset.fullSrc = full;
+      }, { once: true });
+      image.src = full;
+      delete image.dataset.fullSrc;
+    }
+
+    function setupZoom(frame, image) {
+      frame.classList.add("has-zoom");
+      var viewport = document.createElement("div");
+      viewport.className = "poster-viewport";
+      viewport.tabIndex = 0;
+      viewport.setAttribute("role", "region");
+      viewport.setAttribute("aria-label", image.alt);
+      image.replaceWith(viewport);
+      viewport.append(image);
+      var zoom = document.createElement("button");
+      zoom.className = "poster-zoom";
+      zoom.type = "button";
+      zoom.textContent = zoomIn;
+      frame.querySelector(".modal-close").before(zoom);
+
+      function toggleZoom(event) {
+        var bounds = image.getBoundingClientRect();
+        var zoomed = viewport.classList.toggle("is-zoomed");
+        zoom.textContent = zoomed ? zoomOut : zoomIn;
+        if (zoomed && event.target === image) {
+          // Center the selected dish, keeping the controls outside the scroll area.
+          viewport.scrollLeft = (event.clientX - bounds.left) / bounds.width * image.offsetWidth - viewport.clientWidth / 2;
+          viewport.scrollTop = (event.clientY - bounds.top) / bounds.height * image.offsetHeight - viewport.clientHeight / 2;
+        } else {
+          viewport.scrollLeft = viewport.scrollTop = 0;
+        }
+      }
+      zoom.addEventListener("click", toggleZoom);
+      image.addEventListener("click", toggleZoom);
+    }
 
     function activeModal() {
       if (!window.location.hash) return null;
@@ -690,28 +761,35 @@
       var modal = activeModal();
       document.body.classList.toggle("poster-open", Boolean(modal));
       if (modal) {
-        var fullImage = modal.querySelector("img[data-full-src]");
-        if (fullImage) {
-          fullImage.src = fullImage.getAttribute("data-full-src");
-          fullImage.removeAttribute("data-full-src");
-        }
+        preparePoster(modal);
         var close = modal.querySelector(".modal-close");
         if (close) close.focus({ preventScroll: true });
       } else if (lastTrigger) {
         lastTrigger.focus({ preventScroll: true });
+        window.scrollTo({ top: returnY, behavior: "instant" });
         lastTrigger = null;
       }
     }
 
     document.addEventListener("click", function (event) {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       var trigger = event.target.closest && event.target.closest(".poster-thumbnail");
-      if (trigger) lastTrigger = trigger;
+      if (trigger && trigger.hash && trigger.hash !== window.location.hash) {
+        lastTrigger = trigger;
+        returnY = window.scrollY;
+      }
+      var close = event.target.closest && event.target.closest(".poster-modal .modal-close, .poster-modal .modal-backdrop");
+      if (!close || !activeModal()) return;
+      event.preventDefault();
+      // Undo only a thumbnail navigation made here. A shared URL may have no prior page.
+      if (lastTrigger && lastTrigger.hash === window.location.hash) window.history.back();
+      else window.location.replace(close.href);
     });
     document.addEventListener("keydown", function (event) {
       var modal = activeModal();
       if (!modal) return;
       if (event.key === "Tab") {
-        var controls = modal.querySelectorAll(".poster-frame a[href], .poster-frame button:not([disabled])");
+        var controls = modal.querySelectorAll(".poster-frame a[href], .poster-frame button:not([disabled]), .poster-viewport");
         if (!controls.length) return;
         var first = controls[0];
         var last = controls[controls.length - 1];

@@ -483,12 +483,16 @@
             "title": "火鍋與小吃頁",
             "text": "查看火鍋套餐、配料、湯底與台式小吃。",
             "href": "/menu/hotpot-menu.jpg",
+            "posterId": "hotpot-menu-poster",
+            "preview": "/menu/hotpot-menu-preview.webp",
             "actionLabel": "查看火鍋與小吃菜單"
           },
           {
             "title": "飯麵與飲品頁",
             "text": "查看飯麵主食、奶茶與其他飲品。",
             "href": "/menu/drink-menu.jpg",
+            "posterId": "drink-menu-poster",
+            "preview": "/menu/drink-menu-preview.webp",
             "actionLabel": "查看飯麵與飲品菜單"
           }
         ],

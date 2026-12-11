@@ -3,7 +3,7 @@ import { SiteNav } from "../site-nav";
 import rawPages from "./page-data.json";
 
 type Action = { label: string; href: string; style: string };
-type Card = { title: string; text: string; href?: string; actionLabel?: string };
+type Card = { title: string; text: string; href?: string; actionLabel?: string; posterId?: string; preview?: string };
 type Section = { id?: string; navLabel?: string; eyebrow: string; title: string; paragraphs: string[]; cards?: Card[]; actions?: Action[]; items?: [string, string][]; itemLabel?: string; menuItems?: { name: string; price: string; description: string }[] };
 type Faq = { question: string; answer: string; href?: string; label?: string };
 type FeatureStory = { eyebrow: string; title: string; image: string; imageAlt: string; paragraphs: string[] };
@@ -167,8 +167,18 @@ export function ZhPage({ data }: { data: ZhPageData }) {
         <div className="localized-copy">{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
         {section.items?.length ? <details className="localized-menu-list" open><summary>{section.itemLabel || "品項與價格"}</summary><div className="price-list">{section.items.map(([name, price]) => <div key={name}><span>{name}</span><strong>{price}</strong></div>)}</div></details> : null}
         {section.actions?.length ? <div className="menu-download-actions localized-section-actions">{section.actions.map((action) => <a className={action.style} href={action.href} key={action.label} {...(action.href.startsWith("http") && !action.href.startsWith("https://reservation.centrestjhotpot.ca/") ? { target: "_blank", rel: "noreferrer" } : {})}>{action.label}</a>)}</div> : null}
-        {section.cards?.length ? <div className="recommendation-grid localized-card-grid">{section.cards.map((card) => <article key={card.title}><h3>{card.title}</h3><p>{card.text}</p>{card.href && card.actionLabel ? <a className="card-action" href={card.href} target="_blank" rel="noreferrer">{card.actionLabel}</a> : null}</article>)}</div> : null}
+        {section.cards?.length ? <div className="recommendation-grid localized-card-grid">{section.cards.map((card) => <article key={card.title}><h3>{card.title}</h3><p>{card.text}</p>{card.href && card.actionLabel ? <a className="card-action" data-poster-id={card.posterId} href={card.href} target="_blank" rel="noreferrer">{card.actionLabel}</a> : null}</article>)}</div> : null}
       </section>)}
+      {data.sections.map(section => section.cards?.map(card => card.posterId && card.preview && (
+        <section className="poster-modal" key={card.posterId} id={card.posterId} role="dialog" aria-modal="true" aria-labelledby={card.posterId + "-title"} data-close-target="full-menu">
+          <a className="modal-backdrop" href="#full-menu" aria-label="關閉菜單" />
+          <div className="poster-frame">
+            <span className="modal-label" id={card.posterId + "-title"}>{card.title}</span>
+            <a className="modal-close" href="#full-menu">關閉</a>
+            <img src={card.preview} data-full-src={card.href} alt={card.title} width="1202" height="1800" loading="lazy" decoding="async" />
+          </div>
+        </section>
+      )))}
       {data.featureStory ? <section className="beef-noodle-story" aria-label="台灣傳統牛肉麵故事">
         <div className="beef-noodle-story-media"><img src={data.featureStory.image} alt={data.featureStory.imageAlt} width="1122" height="1402" loading="lazy" decoding="async" /></div>
         <div className="beef-noodle-story-copy"><p className="eyebrow">{data.featureStory.eyebrow}</p><h2>{data.featureStory.title}</h2><div className="story-language">{data.featureStory.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div></div>

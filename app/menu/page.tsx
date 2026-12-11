@@ -244,7 +244,7 @@ export default function MenuPage() {
             <article><span>$58.99</span><h3>Couple Hot Pot Combo</h3><p>2 personal hot pots, 2 drinks, and 1 appetizer.</p></article>
           </div>
         </div>
-        <a className="combo-poster-link poster-thumbnail" href="#combo-poster"><img className="combo-poster" src="/assets/combo-hot-pot-special.webp" alt="Solo and Couple Hot Pot Combo specials" width="820" height="1230" loading="lazy" decoding="async" /><strong className="poster-open-label">View full image</strong></a>
+        <a className="combo-poster-link poster-thumbnail" href="#combo-poster"><img className="combo-poster" src="/assets/combo-hot-pot-special.webp" alt="Solo and Couple Hot Pot Combo specials" width="820" height="1230" loading="lazy" decoding="async" /><strong className="poster-open-label">View Combo Menu</strong></a>
       </section>
 
       <section className="poster-modal" id="combo-poster" role="dialog" aria-modal="true" aria-labelledby="combo-poster-title" data-close-target="combo-specials">

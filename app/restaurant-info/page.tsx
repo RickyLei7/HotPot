@@ -1,3 +1,4 @@
+import { directionsUrl, profileUrl } from "../map-links.json";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteNav } from "../site-nav";
@@ -28,7 +29,7 @@ const restaurantInfoSchema = {
   "@type": "AboutPage",
   name: "Centre Street Japanese HotPot Restaurant Information",
   url: "https://centrestjhotpot.ca/restaurant-info/",
-  dateModified: "2026-11-05",
+  dateModified: "2026-12-12",
   about: {
     "@type": "Restaurant",
     "@id": "https://centrestjhotpot.ca/#restaurant",
@@ -61,8 +62,7 @@ const restaurantInfoSchema = {
       latitude: 51.0722307,
       longitude: -114.0630498,
     },
-    hasMap:
-      "https://www.google.com/maps/place/Centre+Street+Japanese+Hotpot/@51.072234,-114.0656247,17z/data=!3m1!4b1!4m6!3m5!1s0x537165667f6ee1f3:0x1a418403f487f9b3!8m2!3d51.0722307!4d-114.0630498!16s%2Fg%2F11bwndz8pj",
+    hasMap: profileUrl,
     areaServed: { "@type": "City", name: "Calgary" },
     openingHoursSpecification: [
       {
@@ -141,7 +141,7 @@ export default function RestaurantInfoPage() {
           {facts.map(([title, body]) => (
             <article key={title}>
               <h2>{title}</h2>
-              <p>{body}</p>
+              <p>{body}{title === "Address" && <> <a href={directionsUrl} target="_blank" rel="noreferrer">Get directions</a></>}</p>
             </article>
           ))}
           <article>

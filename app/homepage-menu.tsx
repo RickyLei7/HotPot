@@ -1,9 +1,9 @@
+import { directionsUrl } from "./map-links.json";
 import Link from "next/link";
 import { homepageContent, type HomepageLanguage } from "./homepage-content";
 import { SiteNav } from "./site-nav";
 import { SocialLinks } from "./social-links";
 
-const directionsUrl = "https://www.google.com/maps/dir/?api=1&destination=2213+Centre+St+N+%232243%2C+Calgary%2C+AB+T2E+2T4";
 const googleReviewUrl = "https://g.page/r/CbP5h_QDhEEaEBM/review";
 
 export function HomepageMenu({ language }: { language: HomepageLanguage }) {

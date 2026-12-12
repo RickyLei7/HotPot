@@ -637,7 +637,7 @@
       },
       {
         "label": "Google 地圖導航",
-        "href": "https://www.google.com/maps/dir/?api=1&destination=2213+Centre+St+N+%232243%2C+Calgary%2C+AB+T2E+2T4",
+        "href": "https://www.google.com/maps/dir/?api=1&destination=2213+Centre+St+N+%232243%2C+Calgary%2C+AB+T2E+2T4&destination_place_id=ChIJ8-Fuf2ZlcVMRs_mH9AOEQRo",
         "style": "secondary-action"
       },
       {
@@ -724,7 +724,7 @@
       },
       {
         "label": "地圖導航",
-        "href": "https://www.google.com/maps/dir/?api=1&destination=2213+Centre+St+N+%232243%2C+Calgary%2C+AB+T2E+2T4",
+        "href": "https://www.google.com/maps/dir/?api=1&destination=2213+Centre+St+N+%232243%2C+Calgary%2C+AB+T2E+2T4&destination_place_id=ChIJ8-Fuf2ZlcVMRs_mH9AOEQRo",
         "style": "secondary-action"
       }
     ],
@@ -1204,7 +1204,7 @@
       },
       {
         "label": "Google 地圖導航",
-        "href": "https://www.google.com/maps/dir/?api=1&destination=2213+Centre+St+N+%232243%2C+Calgary%2C+AB+T2E+2T4",
+        "href": "https://www.google.com/maps/dir/?api=1&destination=2213+Centre+St+N+%232243%2C+Calgary%2C+AB+T2E+2T4&destination_place_id=ChIJ8-Fuf2ZlcVMRs_mH9AOEQRo",
         "style": "secondary-action"
       },
       {

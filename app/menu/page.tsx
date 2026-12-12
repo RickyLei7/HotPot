@@ -1,3 +1,4 @@
+import { directionsUrl } from "../map-links.json";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteNav } from "../site-nav";
@@ -198,7 +199,7 @@ export default function MenuPage() {
             <a className="primary-action" href="https://reservation.centrestjhotpot.ca/book" data-track-label="online_booking" aria-haspopup="dialog" data-reservation-launcher>Book Online</a>
             <a
               className="secondary-action"
-              href="https://www.google.com/maps/dir/?api=1&destination=2213+Centre+St+N+%232243%2C+Calgary%2C+AB+T2E+2T4"
+              href={directionsUrl}
             >
               Get Directions
             </a>

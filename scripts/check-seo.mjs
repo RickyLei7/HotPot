@@ -8,6 +8,11 @@ execFileSync(process.execPath, ['scripts/build-bilingual-sitemap.mjs', '--check'
 
 const origin = 'https://centrestjhotpot.ca';
 const root = path.resolve('public');
+const { directionsUrl, profileUrl } = JSON.parse(await readFile('app/map-links.json', 'utf8'));
+const params = new URL(directionsUrl).searchParams;
+assert.equal(params.get('api'), '1');
+assert.equal(params.get('destination_place_id'), 'ChIJ8-Fuf2ZlcVMRs_mH9AOEQRo');
+assert.equal(params.get('destination'), '2213 Centre St N #2243, Calgary, AB T2E 2T4');
 const sitemap = await readFile(path.join(root, 'sitemap.xml'), 'utf8');
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
 const files = new Map();
@@ -50,6 +55,9 @@ for (const url of urls) {
   const body = html.split('</head>')[1];
   for (const [, href] of body.matchAll(/href="([^"]+)"/g)) {
     const target = new URL(href.replace(/&amp;/g, '&'), url);
+    if (target.hostname === 'www.google.com' && target.pathname.startsWith('/maps/dir')) {
+      assert.equal(target.href, directionsUrl, `${url}: directions must point to the restaurant`);
+    }
     if (target.origin !== origin) continue;
     if (target.pathname !== new URL(url).pathname) inbound.add(target.origin + target.pathname);
     const filename = path.join(root, decodeURIComponent(target.pathname));
@@ -64,6 +72,8 @@ for (const url of urls) {
   for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     const schema = JSON.parse(json);
     for (const node of schema['@graph'] ?? [schema]) {
+      const restaurant = node['@type'] === 'Restaurant' ? node : node.about;
+      if (restaurant?.hasMap) assert.equal(restaurant.hasMap, profileUrl, `${url}: incorrect Google Maps listing`);
       if (node['@type'] !== 'FAQPage') continue;
       for (const question of node.mainEntity) {
         const visible = [...body.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)].find(([, source]) => clean(source.match(/<h2[^>]*>(.*?)<\/h2>/s)?.[1] ?? '') === question.name);

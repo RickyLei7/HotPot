@@ -1,3 +1,4 @@
+import { profileUrl } from "../map-links.json";
 import type { Metadata } from "next";
 import { SocialLinks } from "../social-links";
 import { SiteNav } from "../site-nav";
@@ -58,7 +59,7 @@ export default function ContactPage() {
           </article>
           <article>
             <h3>Directions</h3>
-            <p><a href="https://www.google.com/maps/place/Centre+Street+Japanese+Hotpot/@51.072234,-114.0656247,17z/data=!3m1!4b1!4m6!3m5!1s0x537165667f6ee1f3:0x1a418403f487f9b3!8m2!3d51.0722307!4d-114.0630498!16s%2Fg%2F11bwndz8pj" target="_blank" rel="noreferrer">Open Google Maps</a></p>
+            <p><a href={profileUrl} target="_blank" rel="noreferrer">Open Google Maps</a></p>
           </article>
           <article>
             <h3>Reviews</h3>

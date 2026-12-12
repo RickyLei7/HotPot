@@ -43,7 +43,7 @@ test("Google review short links count once in both languages, including Google's
 
 test("directions, business profile links and lookalike hosts are not review clicks", () => {
   for (const href of [
-    "https://www.google.com/maps/dir/?api=1&destination=Calgary",
+    "https://www.google.com/maps/dir/?api=1&destination=2213+Centre+St+N+%232243%2C+Calgary%2C+AB+T2E+2T4&destination_place_id=ChIJ8-Fuf2ZlcVMRs_mH9AOEQRo",
     "https://g.page/r/CbP5h_QDhEEaEBM",
     "https://g.page.example.com/r/CbP5h_QDhEEaEBM/review",
   ]) {

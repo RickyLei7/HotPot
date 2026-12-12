@@ -1,3 +1,4 @@
+import { profileUrl } from "./map-links.json";
 import { HomepageMenu } from "./homepage-menu";
 
 const restaurantJsonLd = {
@@ -46,7 +47,7 @@ const restaurantJsonLd = {
       areaServed: { "@type": "City", name: "Calgary" },
       address: { "@type": "PostalAddress", streetAddress: "2213 Centre St N #2243", addressLocality: "Calgary", addressRegion: "AB", postalCode: "T2E 2T4", addressCountry: "CA" },
       geo: { "@type": "GeoCoordinates", latitude: 51.0722307, longitude: -114.0630498 },
-      hasMap: "https://www.google.com/maps/place/Centre+Street+Japanese+Hotpot/@51.072234,-114.0656247,17z",
+      hasMap: profileUrl,
       openingHoursSpecification: [
         { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "17:00", closes: "22:30" },
         { "@type": "OpeningHoursSpecification", dayOfWeek: ["Saturday", "Sunday"], opens: "12:00", closes: "22:30" },

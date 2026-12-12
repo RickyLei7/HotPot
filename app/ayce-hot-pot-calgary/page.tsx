@@ -1,3 +1,4 @@
+import { directionsUrl } from "../map-links.json";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteNav } from "../site-nav";
@@ -156,8 +157,6 @@ const ayceSchema = {
 };
 
 export default function AyceHotPotCalgaryPage() {
-  const directionsUrl = "https://www.google.com/maps/dir/?api=1&destination=2213+Centre+St+N+%232243%2C+Calgary%2C+AB+T2E+2T4";
-
   return (
     <main>
       <link rel="preload" as="image" href="/assets/dish-sukiyaki-540-menu.webp" media="(max-width: 760px)" fetchPriority="high" />

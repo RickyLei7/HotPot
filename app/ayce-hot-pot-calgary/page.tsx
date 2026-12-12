@@ -42,8 +42,8 @@ const ayceFaqs = [
     "Yes. Add 19 all-you-can-eat appetizers for +$5.99 per person. Everyone at the same table must upgrade. Options include Taiwanese fried chicken, takoyaki, crispy chicken cutlet, golden fried buns, crispy squid legs, spring rolls, fries, and more."
   ],
   [
-    "How should guests order?",
-    "AYCE Hot Pot is dine-in only. Please order responsibly and avoid food waste."
+    "How do I order more meat during AYCE?",
+    "Ask your server for another 100 g portion of AAA beef, lamb, pork or chicken. Order a little at a time to avoid waste. AYCE is for dine-in only."
   ],
   [
     "How do I reserve an AYCE table?",
@@ -54,8 +54,8 @@ const ayceFaqs = [
     "Under 100 cm: free. From 100–140 cm: $12.99. Over 140 cm: adult price."
   ],
   [
-    "When is the restaurant open?",
-    "Monday–Friday: 5:00–10:30 PM. Saturday–Sunday: noon–10:30 PM."
+    "Can I come for a weekend hot pot lunch?",
+    "Yes. We open at noon on Saturday and Sunday and at 5 PM on weekdays. We close at 10:30 PM every day."
   ]
 ];
 
@@ -107,7 +107,7 @@ const ayceSchema = {
     {
       "@type": "WebPage",
       "@id": "https://centrestjhotpot.ca/ayce-hot-pot-calgary/#webpage",
-      dateModified: "2026-11-17",
+      dateModified: "2026-12-11",
       name: "All You Can Eat Hot Pot Calgary | $28.99 | Centre Street",
       description:
         "All-you-can-eat hot pot in Calgary for $28.99. Your own pot, 1 of 15 soup bases included, and AAA beef, lamb, pork or chicken. View menu & book online.",
@@ -169,7 +169,7 @@ export default function AyceHotPotCalgaryPage() {
 
       <section className="page-hero menu-page-hero">
         <div>
-          <p className="eyebrow">All-you-can-eat hot pot in Calgary</p>
+          <p className="eyebrow">Centre Street · Tuxedo Park</p>
           <h1>All-You-Can-Eat Hot Pot in Calgary</h1>
           <p className="hero-text">
             <strong>$28.99 per person · Soup base included.</strong> Choose 1 of 15 soup bases and order AAA beef, lamb, pork or chicken through your server.

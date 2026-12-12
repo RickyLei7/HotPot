@@ -269,6 +269,7 @@ export default function MenuPage() {
         <div className="section-heading">
           <p className="eyebrow">Soup bases</p>
           <h2>Choose from 15 soup bases</h2>
+          <Link className="text-action" href="/first-time-hot-pot-calgary/">Which broth should I try?</Link>
         </div>
         <div className="dish-showcase">
           <article className="featured-dish">

@@ -3,9 +3,9 @@ import Link from "next/link";
 import { SiteNav } from "../site-nav";
 
 export const metadata: Metadata = {
-  title: "Calgary Hot Pot Prices | AYCE vs Personal Hot Pot",
+  title: "Calgary Hot Pot Prices for One or Two | AYCE vs Personal",
   description:
-    "Compare $28.99 AYCE and $19.99 personal hot pot in Calgary. See what each includes, choose from 15 soup bases, view the menu and book online.",
+    "Compare $19.99 personal hot pot, $28.99 all-you-can-eat and the $58.99 Couple Combo. See what two adults would pay at Centre Street Japanese HotPot in Calgary.",
   alternates: {
     canonical: "/calgary-hot-pot-guide/",
     languages: {
@@ -15,9 +15,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Calgary Hot Pot Prices | AYCE vs Personal Hot Pot",
+    title: "Calgary Hot Pot Prices for One or Two | AYCE vs Personal",
     description:
-      "Compare $28.99 AYCE and $19.99 personal hot pot, see what is included, and plan a Calgary hot pot visit on Centre Street.",
+      "Compare $19.99 personal hot pot, $28.99 all-you-can-eat and the $58.99 Couple Combo. See what two adults would pay at Centre Street Japanese HotPot in Calgary.",
     url: "https://centrestjhotpot.ca/calgary-hot-pot-guide/",
     images: ["/assets/dish-sukiyaki.webp"],
   },
@@ -48,12 +48,12 @@ const guideSchema = {
     {
       "@type": "Article",
       "@id": "https://centrestjhotpot.ca/calgary-hot-pot-guide/#article",
-      headline: "Calgary Hot Pot Guide: AYCE vs Personal Hot Pot",
+      headline: "Hot Pot Prices for One or Two",
       description:
         "A practical Calgary guide comparing $28.99 AYCE and $19.99 personal hot pot, including what each option includes, soup bases, snacks, reservations, and location.",
       url: "https://centrestjhotpot.ca/calgary-hot-pot-guide/",
       datePublished: "2026-08-08",
-      dateModified: "2026-11-05",
+      dateModified: "2026-12-11",
       author: { "@id": "https://centrestjhotpot.ca/#restaurant" },
       image: "https://centrestjhotpot.ca/assets/dish-sukiyaki.webp",
       inLanguage: "en-CA",
@@ -94,9 +94,9 @@ export default function CalgaryHotPotGuidePage() {
       <section className="page-hero guide-page-hero">
         <div>
           <p className="eyebrow">Calgary hot pot guide</p>
-          <h1>Calgary Hot Pot Guide: AYCE vs Personal Hot Pot</h1>
+          <h1>Hot Pot Prices for One or Two</h1>
           <p className="hero-text">
-            Compare $28.99 AYCE and $19.99 personal hot pot at <Link href="/">Centre Street Japanese HotPot in Calgary</Link>. Choose your own soup base and the meal that suits your visit.
+            Compare $28.99 AYCE and $19.99 personal hot pot at <Link href="/">Centre Street Japanese HotPot in Calgary</Link>. Each guest gets a pot and a choice of 15 broths.
           </p>
           <div className="hero-actions">
             <a className="primary-action" href="https://reservation.centrestjhotpot.ca/book" data-track-label="online_booking" aria-haspopup="dialog" data-reservation-launcher>
@@ -124,12 +124,11 @@ export default function CalgaryHotPotGuidePage() {
             <p><Link className="text-action" href="/menu/#hotpot-set">See personal hot pot and combos</Link></p>
           </article>
           <aside className="guide-card">
-            <h2>Quick facts</h2>
-            <p><strong>Restaurant:</strong> Centre Street Japanese HotPot</p>
-            <p><strong>Style:</strong> Taiwanese and Japanese-style individual hot pot</p>
-            <p><strong>Personal hot pot:</strong> $19.99</p>
-            <p><strong>AYCE:</strong> $28.99, soup base included</p>
-            <p><strong>Address:</strong> 2213 Centre St N #2243, Calgary, AB T2E 2T4</p>
+            <h2>Dinner for Two</h2>
+            <p><strong>$39.98</strong> · Two personal hot pot sets</p>
+            <p><strong>$57.98</strong> · All-you-can-eat for two adults</p>
+            <p><strong>$58.99</strong> · Couple Combo with two personal pots, two drinks and one appetizer</p>
+            <p><strong>$69.96</strong> · All-you-can-eat for two adults with the 19-snack upgrade for both</p>
             <p><strong>Reserve:</strong> <a href="https://reservation.centrestjhotpot.ca/book" data-track-label="online_booking" aria-haspopup="dialog" data-reservation-launcher>Book online</a> or <a href="tel:+14034553188">call (403) 455-3188</a></p>
           </aside>
         </div>

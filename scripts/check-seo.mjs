@@ -79,6 +79,16 @@ const menuHtml = await documentFor(`${origin}/menu/`);
 const menuSchema = [...menuHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
   .map(([, json]) => JSON.parse(json)).find(schema => schema['@type'] === 'Menu');
 const diningPrices = menuPrices(menuSchema);
+// Keep example totals for two adults in sync with the live menu, in cents.
+const pairTotals = [2 * diningPrices.personal, 2 * diningPrices.ayce, diningPrices.couple, 2 * (diningPrices.ayce + diningPrices.snacks)];
+for (const prefix of ['', 'zh-hant/']) {
+  const guide = await documentFor(origin + '/' + prefix + 'calgary-hot-pot-guide/');
+  const body = clean(guide.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '');
+  for (const amount of pairTotals) {
+    const price = '$' + (amount / 100).toFixed(2);
+    assert.ok(body.includes(price), prefix + 'price guide must show the current total of ' + price);
+  }
+}
 const referencePages = [
   ['llms.txt', await readFile(path.join(root, 'llms.txt'), 'utf8')],
   ...await Promise.all(['/restaurant-info/', '/zh-hant/restaurant-info/'].map(async route => [route, clean((await documentFor(origin + route)).split('</head>')[1])])),

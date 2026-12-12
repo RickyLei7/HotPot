@@ -6,7 +6,7 @@ const defaultLastmod = "2026-09-21";
 // These pages have no page-level dateModified. Update only after significant content changes.
 const undatedLastmod = new Map([
   ["/privacy-policy/", "2026-10-29"],
-  ["/contact/", "2026-10-29"],
+  ["/contact/", "2026-12-11"],
 ]);
 const lastmodByPath = new Map(undatedLastmod);
 const pairs = [

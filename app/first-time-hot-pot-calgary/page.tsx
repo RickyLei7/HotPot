@@ -3,9 +3,9 @@ import Link from "next/link";
 import { SiteNav } from "../site-nav";
 
 export const metadata: Metadata = {
-  title: "First-Time Hot Pot Calgary | What to Order & How It Works",
+  title: "Individual Hot Pot in Calgary | How to Order & Choose a Broth",
   description:
-    "New to hot pot in Calgary? Learn how personal and AYCE hot pot work, which soup base to choose, what to order and how to reserve a table.",
+    "New to hot pot? See how individual pots work, compare sukiyaki and spicy broths, and choose a $19.99 set or $28.99 all-you-can-eat at Centre Street in Calgary.",
   alternates: {
     canonical: "/first-time-hot-pot-calgary/",
     languages: {
@@ -15,15 +15,19 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "First-Time Hot Pot Calgary | What to Order & How It Works",
+    title: "Individual Hot Pot in Calgary | How to Order & Choose a Broth",
     description:
-      "New to hot pot? Learn how individual hot pot works, what to order, and how to reserve a table in Calgary.",
+      "New to hot pot? See how individual pots work, compare sukiyaki and spicy broths, and choose a $19.99 set or $28.99 all-you-can-eat at Centre Street in Calgary.",
     url: "https://centrestjhotpot.ca/first-time-hot-pot-calgary/",
     images: ["/assets/dish-sukiyaki.webp"],
   },
 };
 
 const faqs = [
+  [
+    "How does shabu-shabu compare with individual hot pot?",
+    "Shabu-shabu is a Japanese style of hot pot where diners swish thin slices of meat in broth. At Centre Street, each guest chooses an individual pot and one of 15 broths. The menu includes sukiyaki, miso and spicy broth.",
+  ],
   [
     "How does individual hot pot work?",
     "Each guest chooses a personal soup base, then enjoys meats, vegetables, and rice or noodles cooked in the pot. Guests can also add snacks and drinks.",
@@ -48,12 +52,12 @@ const schema = {
     {
       "@type": "Article",
       "@id": "https://centrestjhotpot.ca/first-time-hot-pot-calgary/#article",
-      headline: "First-Time Hot Pot in Calgary: What to Order and How It Works",
+      headline: "How Individual Hot Pot Works in Calgary",
       description:
         "A practical guide to individual hot pot, first-time ordering, AYCE hot pot, soup bases, reservations, and location details at Centre Street Japanese HotPot in Calgary.",
       url: "https://centrestjhotpot.ca/first-time-hot-pot-calgary/",
       datePublished: "2026-08-08",
-      dateModified: "2026-11-05",
+      dateModified: "2026-12-11",
       author: { "@id": "https://centrestjhotpot.ca/#restaurant" },
       about: [
         "first time hot pot Calgary",
@@ -84,9 +88,9 @@ export default function FirstTimeHotPotCalgaryPage() {
 
       <section className="page-hero guide-page-hero">
         <div>
-          <p className="eyebrow">First-time hot pot Calgary</p>
-          <h1>New to Hot Pot Start Here</h1>
-          <p className="hero-text">Choose a soup base, then pick a personal hot pot or $28.99 AYCE. We can help with the rest.</p>
+          <p className="eyebrow">Your first visit</p>
+          <h1>How Individual Hot Pot Works</h1>
+          <p className="hero-text">Each guest gets a pot. Pick your own broth, then choose a $19.99 personal set or $28.99 all-you-can-eat.</p>
           <div className="hero-actions"><a className="primary-action" href="https://reservation.centrestjhotpot.ca/book" data-track-label="online_booking" aria-haspopup="dialog" data-reservation-launcher>Book Online</a><Link className="secondary-action" href="/menu">View Menu</Link></div>
         </div>
       </section>
@@ -94,10 +98,10 @@ export default function FirstTimeHotPotCalgaryPage() {
       <section className="content-section">
         <div className="guide-layout">
           <article className="guide-copy">
-            <p className="eyebrow">Quick answer</p>
-            <h2>Start with Your Soup Base</h2>
-            <p>At <Link href="/">Centre Street Japanese HotPot in Calgary</Link>, each guest gets a personal pot and can choose from 15 soup bases.</p>
-            <p>Pick a Hot Pot Set for a complete meal, or choose AYCE if you want to order more meat. Add snacks or milk tea to share.</p>
+            <p className="eyebrow">15 soup bases</p>
+            <h2>Choosing Your Broth</h2>
+            <p>At <Link href="/">Centre Street Japanese HotPot in Calgary</Link>, you can order sukiyaki for a sweet, savoury broth while a friend orders spicy hot pot at the same table.</p>
+            <p>Try miso or chicken soup for a milder start. For something tangy, try pickled cabbage.</p><Link className="text-action" href="/menu/#soup-bases">See all 15 soup bases</Link>
           </article>
           <aside className="guide-card">
             <h2>First-visit facts</h2>

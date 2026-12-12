@@ -3,9 +3,9 @@ import { SocialLinks } from "../social-links";
 import { SiteNav } from "../site-nav";
 
 export const metadata: Metadata = {
-  title: "Contact Centre Street Japanese HotPot | Calgary Location",
+  title: "Centre Street Japanese HotPot | Tuxedo Park, Calgary",
   description:
-    "Book a table online at Centre Street Japanese HotPot in Calgary. Find our phone, Centre Street address, opening hours and Google Maps directions.",
+    "Find us at 2213 Centre St N #2243 in Tuxedo Park, Calgary. Open weekdays from 5 PM and weekends from noon. Get directions or book a table online.",
   alternates: {
     canonical: "/contact/",
     languages: {
@@ -15,9 +15,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Contact Centre Street Japanese HotPot | Calgary Location",
+    title: "Centre Street Japanese HotPot | Tuxedo Park, Calgary",
     description:
-      "Book online or call Centre Street Japanese HotPot in Calgary for reservations, group dining, today's availability, address, hours, and directions.",
+      "Find us at 2213 Centre St N #2243 in Tuxedo Park, Calgary. Open weekdays from 5 PM and weekends from noon. Get directions or book a table online.",
     url: "https://centrestjhotpot.ca/contact/",
     images: ["/assets/brand-logo-wide.webp"],
   },
@@ -32,9 +32,7 @@ export default function ContactPage() {
         <div>
           <p className="eyebrow">Contact & Location</p>
           <h1>Visit Centre Street Japanese HotPot in Calgary</h1>
-          <p className="hero-text">
-            Book online, or call us about groups and today&apos;s table availability.
-          </p>
+          <p className="hero-text">Find us on Centre Street North in Tuxedo Park. Join us for dinner any day or for lunch on Saturday and Sunday. Book online or call about group tables.</p>
         </div>
       </section>
 

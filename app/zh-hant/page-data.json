@@ -96,7 +96,7 @@
       ]
     },
     "faqs": [],
-    "dateModified": "2026-11-10"
+    "dateModified": "2026-12-11"
   },
   "about": {
     "path": "/zh-hant/about/",
@@ -280,7 +280,14 @@
         ],
         "cards": [],
         "id": "soup-bases",
-        "navLabel": "湯底"
+        "navLabel": "湯底",
+        "actions": [
+          {
+            "label": "第一次來怎麼選湯底？",
+            "href": "/zh-hant/first-time-hot-pot-calgary/",
+            "style": "primary-action"
+          }
+        ]
       },
       {
         "eyebrow": "飯麵主食",
@@ -501,7 +508,7 @@
       }
     ],
     "faqs": [],
-    "dateModified": "2026-10-29"
+    "dateModified": "2026-12-11"
   },
   "faq": {
     "path": "/zh-hant/faq/",
@@ -615,11 +622,11 @@
     "path": "/zh-hant/contact/",
     "englishPath": "/contact/",
     "schemaType": "ContactPage",
-    "title": "鼎鑽火鍋地址與訂位｜卡加利 Centre Street",
+    "title": "卡加利鼎鑽火鍋｜Tuxedo Park 地址、營業時間與訂位",
     "description": "鼎鑽火鍋位於 2213 Centre St N #2243, Calgary。查看電話、Google 地圖、營業時間、火鍋自助資訊與團體訂位方式。",
     "eyebrow": "聯絡與地址",
     "h1": "網上訂位或直接導航到鼎鑽火鍋",
-    "lead": "可網上訂位，或致電 (403) 455-3188 查詢團體和今天座位。我們位於卡加利 Centre Street。",
+    "lead": "鼎鑽火鍋位於卡加利 Tuxedo Park 的 Centre Street North。平日下午 5 點開門，週六、週日中午 12 點起供應午餐。團體訂位可致電 (403) 455-3188。",
     "image": "/assets/brand-logo-wide.webp",
     "imageAlt": "Centre Street Japanese HotPot 鼎鑽火鍋標誌",
     "actions": [
@@ -686,11 +693,12 @@
         "answer": "可以先使用網站網上訂位，也可致電 (403) 455-3188 詢問當天座位；實際安排以店內回覆為準。"
       },
       {
-        "question": "鼎鑽火鍋離 Centre Street 近嗎？",
-        "answer": "店鋪就在 2213 Centre St N #2243，位於卡加利 Centre Street。"
+        "question": "鼎鑽火鍋在哪裡？",
+        "answer": "餐廳位於卡加利 Tuxedo Park，地址是 2213 Centre St N #2243。"
       }
     ],
-    "showHeroImage": false
+    "showHeroImage": false,
+    "dateModified": "2026-12-11"
   },
   "restaurantInfo": {
     "path": "/zh-hant/restaurant-info/",
@@ -802,11 +810,11 @@
     "path": "/zh-hant/calgary-hot-pot-guide/",
     "englishPath": "/calgary-hot-pot-guide/",
     "schemaType": "Article",
-    "title": "卡加利火鍋價格比較｜$19.99 個人鍋與 $28.99 自助｜鼎鑽火鍋",
-    "description": "比較鼎鑽火鍋 $19.99 個人鍋、$28.99 火鍋自助與含飲料套餐：各自包含什麼、15 款湯底、小吃升級、菜單及網上訂位。",
+    "title": "卡加利火鍋價格｜一人吃、兩人吃，個人鍋與吃到飽怎麼選",
+    "description": "鼎鑽個人鍋每位 $19.99，火鍋吃到飽每位 $28.99。比較兩人用餐的總價、$58.99 雙人套餐及 19 款小吃升級。",
     "eyebrow": "卡加利火鍋指南",
     "h1": "卡加利火鍋怎麼選",
-    "lead": "個人鍋 $19.99，自助 $28.99；兩種都可選自己的湯底。先看各自包含什麼，再選適合你的吃法。",
+    "lead": "個人鍋 $19.99，吃到飽 $28.99，兩種都可以各自選湯底。兩個人來，想吃套餐還是想多點幾輪肉？",
     "image": "/assets/dish-sukiyaki.webp",
     "imageAlt": "卡加利鼎鑽火鍋一人一鍋與壽喜鍋",
     "actions": [
@@ -879,6 +887,27 @@
         ]
       },
       {
+        "eyebrow": "兩位成人合計",
+        "title": "雙人用餐價格比較",
+        "cards": [
+          {
+            "title": "$39.98 · 兩份個人鍋",
+            "text": "每人一款湯底、一份菜盤、一份肉和白飯或麵。"
+          },
+          {
+            "title": "$57.98 · 兩位吃到飽",
+            "text": "肉品可向服務員加點。兩位都升級 19 款小吃任點，合計 $69.96。"
+          },
+          {
+            "title": "$58.99 · 雙人套餐",
+            "text": "兩份個人鍋、兩杯飲品和一份小吃。"
+          }
+        ],
+        "paragraphs": [
+          "以下是兩位成人的合計價格，每位都可以選自己的湯底。"
+        ]
+      },
+      {
         "eyebrow": "鼎鑽火鍋的特色",
         "title": "台式與日式風格一人一鍋 搭配台式小吃與奶茶",
         "paragraphs": [
@@ -898,7 +927,7 @@
         "label": "網上訂位"
       }
     ],
-    "dateModified": "2026-10-20",
+    "dateModified": "2026-12-11",
     "imageSrcSet": "/assets/dish-sukiyaki-320.webp 320w, /assets/dish-sukiyaki-640.webp 640w, /assets/dish-sukiyaki-768.webp 768w, /assets/dish-sukiyaki-1024-perf.webp 1024w",
     "imageSizes": "(max-width: 760px) min(360px, calc(100vw - 36px)), (max-width: 1100px) 520px, (max-width: 1400px) 42vw, 560px"
   },
@@ -910,7 +939,7 @@
     "description": "卡加利 Centre Street 台式餐點：$16.99 紅燒牛肉麵、$12.99 滷肉飯、$14.99 鹽酥雞飯麵，以及個人鍋、火鍋自助和奶茶。查看菜單並網上訂位。",
     "eyebrow": "卡加利台式火鍋",
     "h1": "卡加利台式美食與一人一鍋",
-    "lead": "紅燒牛肉麵、滷肉飯、鹽酥雞飯麵，也有 $19.99 個人鍋與 $28.99 火鍋自助。選一份主餐，再搭配小吃或奶茶。",
+    "lead": "想吃台式紅燒牛肉麵（$16.99）或滷肉飯（$12.99）？兩款都可以單點，不用另點火鍋。也可搭配鹽酥雞或奶茶。",
     "image": "/assets/dish-spicy.webp",
     "imageAlt": "卡加利鼎鑽火鍋台式麻辣個人鍋",
     "actions": [
@@ -1049,7 +1078,7 @@
         "answer": "可以。台灣傳統牛肉麵 $16.99、台式滷肉飯 $12.99、台式鹽酥雞飯或麵 $14.99。小吃與飲品也能單點。"
       }
     ],
-    "dateModified": "2026-11-03",
+    "dateModified": "2026-12-11",
     "imageSrcSet": "/assets/dish-spicy-320.webp 320w, /assets/dish-spicy-640-perf.webp 640w, /assets/dish-spicy.webp 1024w",
     "imageSizes": "(max-width: 760px) min(360px, calc(100vw - 36px)), (max-width: 1100px) 520px, (max-width: 1400px) 42vw, 560px"
   },
@@ -1057,11 +1086,11 @@
     "path": "/zh-hant/first-time-hot-pot-calgary/",
     "englishPath": "/first-time-hot-pot-calgary/",
     "schemaType": "Article",
-    "title": "第一次吃火鍋怎麼點｜卡加利一人一鍋指南",
-    "description": "第一次在卡加利吃火鍋？了解如何選湯底、套餐或 $28.99 火鍋自助、肉品蔬菜、飯麵、小吃、用餐時間與訂位方式。",
+    "title": "卡加利一人一鍋｜第一次吃火鍋怎麼點、怎麼選湯底",
+    "description": "鼎鑽火鍋每人一鍋，可選壽喜燒、味噌、麻辣等 15 款湯底。看看日式涮涮鍋與個人鍋有什麼不同，再選 $19.99 個人鍋或 $28.99 吃到飽。",
     "eyebrow": "第一次吃火鍋",
     "h1": "第一次吃火鍋 從選湯底開始",
-    "lead": "先選湯底，再選個人火鍋或 $28.99 火鍋自助。第一次來不用懂所有規則，服務人員可以協助。",
+    "lead": "每人一鍋，湯底和辣度自己選。想吃一份完整套餐，可選 $19.99 個人鍋。想加點不同肉品，可選 $28.99 吃到飽。",
     "image": "/assets/dish-sukiyaki.webp",
     "imageAlt": "第一次吃火鍋可選擇日式壽喜鍋與個人火鍋食材",
     "actions": [
@@ -1097,9 +1126,9 @@
     "sections": [
       {
         "eyebrow": "簡單點餐順序",
-        "title": "先選湯再選你今天想吃多少",
+        "title": "第一次來怎麼選湯底",
         "paragraphs": [
-          "不吃辣可以從雞湯、番茄、味噌、牛奶或壽喜燒開始。喜歡重口味可以考慮麻辣、沙茶、泡菜、酸菜或冬蔭功。個人套餐適合簡單完整的一餐；火鍋自助適合想多次加點肉品的客人。"
+          "喜歡鹹甜口味可以選壽喜燒，喜歡清淡一點可以試雞湯或味噌。想吃酸香的鍋底就選酸菜，愛吃辣則可以選麻辣。同桌也能各選各的。"
         ],
         "cards": [
           {
@@ -1114,6 +1143,13 @@
             "title": "小吃任點升級",
             "text": "+$5.99／人可升級 19 款小吃任點；同桌客人必須一起升級。"
           }
+        ],
+        "actions": [
+          {
+            "label": "查看 15 款湯底",
+            "href": "/zh-hant/menu/#soup-bases",
+            "style": "primary-action"
+          }
         ]
       },
       {
@@ -1125,6 +1161,10 @@
       }
     ],
     "faqs": [
+      {
+        "question": "日式涮涮鍋和一人一鍋有什麼不同？",
+        "answer": "日式涮涮鍋（Shabu-shabu）是把薄肉片放入熱湯中涮煮的吃法。一人一鍋指每位客人都有自己的鍋，在鼎鑽可以從 15 款湯底中選一款，包括壽喜燒、味噌和麻辣。"
+      },
       {
         "question": "第一次吃火鍋應該選什麼湯底？",
         "answer": "想吃清淡可以選雞湯、番茄、味噌或壽喜燒；喜歡辣味可以選麻辣、泡菜或冬蔭功。"
@@ -1139,7 +1179,8 @@
       }
     ],
     "imageSrcSet": "/assets/dish-sukiyaki-320.webp 320w, /assets/dish-sukiyaki-640.webp 640w, /assets/dish-sukiyaki-768.webp 768w, /assets/dish-sukiyaki-1024-perf.webp 1024w",
-    "imageSizes": "(max-width: 760px) min(360px, calc(100vw - 36px)), (max-width: 1100px) 520px, (max-width: 1400px) 42vw, 560px"
+    "imageSizes": "(max-width: 760px) min(360px, calc(100vw - 36px)), (max-width: 1100px) 520px, (max-width: 1400px) 42vw, 560px",
+    "dateModified": "2026-12-11"
   },
   "ayce": {
     "path": "/zh-hant/ayce-hot-pot-calgary/",
@@ -1254,8 +1295,8 @@
         "answer": "鼎鑽火鍋吃到飽每位 $28.99，已含鍋底，可選 15 款湯底。肉品由服務員協助下單。"
       },
       {
-        "question": "肉品如何下單？",
-        "answer": "AAA 牛肉、羊肉、豬肉與雞肉由服務員協助下單，每份 100g。"
+        "question": "吃到飽怎麼加點肉品？",
+        "answer": "向服務員加點 AAA 牛肉、羊肉、豬肉或雞肉，每份 100 克。可以先點少量，吃完再加點。吃到飽僅限堂食。"
       },
       {
         "question": "可以只讓部分客人升級小吃任點嗎？",
@@ -1274,12 +1315,12 @@
         "label": "查看用餐資訊"
       },
       {
-        "question": "營業時間是什麼？",
-        "answer": "週一至週五 17:00–22:30；週六及週日 12:00–22:30。",
+        "question": "週末中午可以來吃火鍋嗎？",
+        "answer": "可以。星期六和星期日中午 12 點開門，平日下午 5 點開門，每晚 10 點半打烊。",
         "href": "/zh-hant/contact/",
         "label": "查看地址與營業時間"
       }
     ],
-    "dateModified": "2026-11-17"
+    "dateModified": "2026-12-11"
   }
 }

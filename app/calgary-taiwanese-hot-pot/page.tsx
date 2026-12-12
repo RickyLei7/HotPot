@@ -3,9 +3,9 @@ import Link from "next/link";
 import { SiteNav } from "../site-nav";
 
 export const metadata: Metadata = {
-  title: "Taiwanese Food Calgary | Beef Noodles, Rice Bowls & Hot Pot",
+  title: "Taiwanese Food in Calgary | Beef Noodle Soup & Hot Pot",
   description:
-    "Taiwanese food in Calgary: $16.99 beef noodle soup, $12.99 braised pork rice, personal hot pot and AYCE. See prices, the full menu and book online.",
+    "Try Taiwanese beef noodle soup for $16.99, braised pork rice for $12.99 or a $19.99 individual hot pot in Tuxedo Park, Calgary. Browse the menu and book online.",
   alternates: {
     canonical: "/calgary-taiwanese-hot-pot/",
     languages: {
@@ -15,9 +15,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Taiwanese Food Calgary | Beef Noodles, Rice Bowls & Hot Pot",
+    title: "Taiwanese Food in Calgary | Beef Noodle Soup & Hot Pot",
     description:
-      "Choose personal hot pot or $28.99 AYCE, plus Taiwanese beef noodle soup, rice bowls, fried snacks and milk tea on Centre Street in Calgary.",
+      "Try Taiwanese beef noodle soup for $16.99, braised pork rice for $12.99 or a $19.99 individual hot pot in Tuxedo Park, Calgary. Browse the menu and book online.",
     url: "https://centrestjhotpot.ca/calgary-taiwanese-hot-pot/",
     images: ["/assets/dish-sukiyaki.webp"],
   },
@@ -57,7 +57,7 @@ const pageSchema = {
         "Taiwanese food and hot pot in Calgary, including personal hot pot, AYCE, beef noodle soup, rice bowls, fried snacks, milk tea, and reservations.",
       url: "https://centrestjhotpot.ca/calgary-taiwanese-hot-pot/",
       datePublished: "2026-08-08",
-      dateModified: "2026-11-03",
+      dateModified: "2026-12-11",
       author: { "@id": "https://centrestjhotpot.ca/#restaurant" },
       image: "https://centrestjhotpot.ca/assets/dish-sukiyaki.webp",
       inLanguage: "en-CA",
@@ -98,10 +98,10 @@ export default function CalgaryTaiwaneseHotPotPage() {
 
       <section className="page-hero guide-page-hero">
         <div>
-          <p className="eyebrow">Taiwanese food and hot pot in Calgary</p>
+          <p className="eyebrow">Centre Street · Tuxedo Park</p>
           <h1>Taiwanese Food & Hot Pot in Calgary</h1>
           <p className="hero-text">
-            Choose $19.99 personal hot pot or $28.99 AYCE, or stop in for beef noodle soup, rice bowls, fried snacks, and milk tea.
+            Try our $16.99 Taiwanese beef noodle soup or $12.99 braised pork rice. Both are available on their own, with no hot pot order needed.
           </p>
           <div className="hero-actions">
             <a className="primary-action" href="https://reservation.centrestjhotpot.ca/book" data-track-label="online_booking" aria-haspopup="dialog" data-reservation-launcher>

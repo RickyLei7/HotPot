@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { SiteNav } from "../site-nav";
 import rawPages from "./page-data.json";
 
-type Action = { label: string; href: string; style: string };
+type Action = { label: string; href: string; style: string; download?: boolean };
 type Card = { title: string; text: string; href?: string; actionLabel?: string; posterId?: string; preview?: string };
 type Section = { id?: string; navLabel?: string; eyebrow: string; title: string; paragraphs: string[]; cards?: Card[]; actions?: Action[]; items?: [string, string][]; itemLabel?: string; menuItems?: { name: string; price: string; description: string }[] };
 type Faq = { question: string; answer: string; href?: string; label?: string };
@@ -167,7 +167,7 @@ export function ZhPage({ data }: { data: ZhPageData }) {
         <div className="section-heading compact"><p className="eyebrow">{section.eyebrow}</p><h2>{section.title}</h2></div>
         <div className="localized-copy">{section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
         {section.items?.length ? <details className="localized-menu-list" open><summary>{section.itemLabel || "品項與價格"}</summary><div className="price-list">{section.items.map(([name, price]) => <div key={name}><span>{name}</span><strong>{price}</strong></div>)}</div></details> : null}
-        {section.actions?.length ? <div className="menu-download-actions localized-section-actions">{section.actions.map((action) => <a className={action.style} href={action.href} key={action.label} {...(action.href.startsWith("http") && !action.href.startsWith("https://reservation.centrestjhotpot.ca/") ? { target: "_blank", rel: "noreferrer" } : {})}>{action.label}</a>)}</div> : null}
+        {section.actions?.length ? <div className="menu-download-actions localized-section-actions">{section.actions.map((action) => <a className={action.style} href={action.href} download={action.download} key={action.label} {...(action.href.startsWith("http") && !action.href.startsWith("https://reservation.centrestjhotpot.ca/") ? { target: "_blank", rel: "noreferrer" } : {})}>{action.label}</a>)}</div> : null}
         {section.cards?.length ? <div className="recommendation-grid localized-card-grid">{section.cards.map((card) => <article key={card.title}><h3>{card.title}</h3><p>{card.text}</p>{card.href && card.actionLabel ? <a className="card-action" data-poster-id={card.posterId} href={card.href} target="_blank" rel="noreferrer">{card.actionLabel}</a> : null}</article>)}</div> : null}
       </section>)}
       {data.sections.map(section => section.cards?.map(card => card.posterId && card.preview && (

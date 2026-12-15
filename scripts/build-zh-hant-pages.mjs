@@ -149,8 +149,9 @@ function renderActions(actions) {
   return actions.map((action) => {
     const isBooking = action.href === "https://reservation.centrestjhotpot.ca/book";
     const external = action.href.startsWith("http") && !isBooking ? ' target="_blank" rel="noreferrer"' : "";
+    const download = action.download ? ' download' : "";
     const booking = isBooking ? ' data-track-label="online_booking" aria-haspopup="dialog" data-reservation-launcher' : "";
-    return `<a class="${action.style}" href="${escapeHtml(action.href)}"${external}${booking}>${escapeHtml(action.label)}</a>`;
+    return `<a class="${action.style}" href="${escapeHtml(action.href)}"${external}${booking}${download}>${escapeHtml(action.label)}</a>`;
   }).join("");
 }
 

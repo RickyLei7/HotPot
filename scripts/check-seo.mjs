@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { menuPrices } from '../assistant/facts.mjs';
 
@@ -22,6 +23,18 @@ async function documentFor(url) {
   const filename = path.join(root, route, 'index.html');
   if (!files.has(filename)) files.set(filename, await readFile(filename, 'utf8'));
   return files.get(filename);
+}
+// Previews must be regenerated and reviewed whenever a print master changes.
+for (const [master, preview, masterHash, previewHash] of [
+  ['centre-street-japanese-hotpot-menu-2026-09.pdf', 'centre-street-menu-web-20261215.pdf',
+    '8a6987f818c2042bae251d32ccc0183879b8c8e61949f14fd2b426c03b71c372', '61457b0fdc41b0de59e11bd79aae7d6a59e569f1d5fa922d6fd3afba2ee9f8d0'],
+  ['centre-street-ayce-menu-2026-08.pdf', 'centre-street-ayce-web-20261215.pdf',
+    '21792cd8d0879021810ac88e7e2e8b975e6ff0757b9e5b9b80340fdda531a68a', '5da7c988787a0528684a5c5aae3526df75aca32d0292c276775aacbd7b60daa9'],
+]) {
+  for (const [file, hash] of [[master, masterHash], [preview, previewHash]]) {
+    const pdf = await readFile(path.join(root, 'menu', file));
+    assert.equal(createHash('sha256').update(pdf).digest('hex'), hash, 'Review menu master and web preview together: ' + file);
+  }
 }
 const zhPages = Object.values(JSON.parse(await readFile('app/zh-hant/page-data.json', 'utf8')));
 const titles = new Set();

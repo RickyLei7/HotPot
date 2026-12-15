@@ -260,8 +260,8 @@ export default function AyceHotPotCalgaryPage() {
           ))}
         </div>
         <div className="combo-actions">
-          <a className="primary-action" href="/menu/centre-street-ayce-menu-2026-08.pdf?v=20260824-599" target="_blank" rel="noreferrer">Open AYCE Menu</a>
-          <a className="secondary-action dark" href="/menu/centre-street-ayce-menu-2026-08.pdf?v=20260824-599" download>Download PDF</a>
+          <a className="primary-action" href="/menu/centre-street-ayce-web-20261215.pdf" target="_blank" rel="noreferrer">View AYCE PDF</a>
+          <a className="secondary-action dark" href="/menu/centre-street-ayce-menu-2026-08.pdf?v=20260824-599" download>Download original PDF</a>
         </div>
       </section>
 

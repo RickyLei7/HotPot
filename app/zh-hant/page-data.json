@@ -480,9 +480,15 @@
         ],
         "actions": [
           {
-            "label": "開啟完整菜單 PDF",
-            "href": "/menu/centre-street-japanese-hotpot-menu-2026-09.pdf",
+            "label": "查看菜單 PDF · 3.3 MB",
+            "href": "/menu/centre-street-menu-web-20261215.pdf",
             "style": "primary-action"
+          },
+          {
+            "label": "下載原版 · 10 MB",
+            "href": "/menu/centre-street-japanese-hotpot-menu-2026-09.pdf",
+            "style": "secondary-action dark",
+            "download": true
           }
         ],
         "cards": [
@@ -508,7 +514,7 @@
       }
     ],
     "faqs": [],
-    "dateModified": "2026-12-11"
+    "dateModified": "2026-12-15"
   },
   "faq": {
     "path": "/zh-hant/faq/",
@@ -896,11 +902,23 @@
           },
           {
             "title": "$57.98 · 兩位吃到飽",
-            "text": "肉品可向服務員加點。兩位都升級 19 款小吃任點，合計 $69.96。"
+            "text": "兩人各選湯底，肉品可向服務員加點。飲品另點。"
           },
           {
             "title": "$58.99 · 雙人套餐",
             "text": "兩份個人鍋、兩杯飲品和一份小吃。"
+          },
+          {
+            "title": "$66.99 · 雙人自助套餐",
+            "text": "兩位火鍋吃到飽，含兩杯飲品。"
+          },
+          {
+            "title": "$69.96 · 自助加小吃",
+            "text": "兩位火鍋吃到飽，兩人都可任點 19 款小吃。飲品另點。"
+          },
+          {
+            "title": "$76.99 · 雙人升級自助",
+            "text": "兩位火鍋吃到飽，含兩杯飲品，兩人都可任點 19 款小吃。"
           }
         ],
         "paragraphs": [
@@ -927,7 +945,7 @@
         "label": "網上訂位"
       }
     ],
-    "dateModified": "2026-12-11",
+    "dateModified": "2026-12-15",
     "imageSrcSet": "/assets/dish-sukiyaki-320.webp 320w, /assets/dish-sukiyaki-640.webp 640w, /assets/dish-sukiyaki-768.webp 768w, /assets/dish-sukiyaki-1024-perf.webp 1024w",
     "imageSizes": "(max-width: 760px) min(360px, calc(100vw - 36px)), (max-width: 1100px) 520px, (max-width: 1400px) 42vw, 560px"
   },

@@ -90,7 +90,7 @@ const drinks = [
 const menuJsonLd = {
   "@context": "https://schema.org",
   "@type": "Menu",
-  dateModified: "2026-10-29",
+  dateModified: "2026-12-15",
   name: "Centre Street Japanese HotPot Menu",
   url: "https://centrestjhotpot.ca/menu/",
   hasMenuSection: [
@@ -225,8 +225,8 @@ export default function MenuPage() {
           <a className="primary-action" href="https://reservation.centrestjhotpot.ca/book" data-track-label="online_booking" aria-haspopup="dialog" data-reservation-launcher>
             Book Online
           </a>
-          <a className="secondary-action dark" href="/menu/centre-street-ayce-menu-2026-08.pdf?v=20260824-599" target="_blank" rel="noreferrer">
-            Open AYCE Menu
+          <a className="secondary-action dark" href="/menu/centre-street-ayce-web-20261215.pdf" target="_blank" rel="noreferrer">
+            View AYCE PDF
           </a>
         </div>
       </section>
@@ -337,8 +337,8 @@ export default function MenuPage() {
           <p className="eyebrow">Full menu images</p>
           <h2>Browse the full in-store menu</h2>
           <div className="menu-download-actions">
-            <a className="primary-action" href="/menu/centre-street-japanese-hotpot-menu-2026-09.pdf" download>Download PDF</a>
-            <a className="secondary-action dark" href="/menu/centre-street-japanese-hotpot-menu-2026-09.pdf" target="_blank" rel="noreferrer">Open PDF</a>
+            <a className="primary-action" href="/menu/centre-street-menu-web-20261215.pdf" target="_blank" rel="noreferrer">View PDF · 3.3 MB</a>
+            <a className="secondary-action dark" href="/menu/centre-street-japanese-hotpot-menu-2026-09.pdf" download>Download original · 10 MB</a>
           </div>
         </div>
         <div className="menu-images">

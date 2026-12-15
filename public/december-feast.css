@@ -1,0 +1,30 @@
+#december-feast {
+  color:#fffaf0;
+  background:#154337;
+  border-bottom:2px solid #c09955;
+  text-align:center;
+  font:600 16px/1.4 system-ui,sans-serif;
+}
+#december-feast summary {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:16px;
+  cursor:pointer;
+  min-height:48px;
+  padding:8px 16px;
+  list-style:none;
+}
+#december-feast summary::-webkit-details-marker {display:none}
+#december-feast strong {color:#ffdf9a}
+#december-feast .feast-more {font-size:14px;text-decoration:underline;text-underline-offset:3px}
+#december-feast .feast-more::after {content:" ＋";display:inline-block}
+#december-feast [open] .feast-more::after {content:" −"}
+#december-feast details > div {margin:auto;max-width:780px;padding:0 20px 16px}
+#december-feast p {margin:0 auto 8px;color:inherit;font:400 15px/1.45 system-ui,sans-serif}
+#december-feast a {display:inline-block;color:#163d30;background:#ffebc5;border-radius:6px;text-decoration:none;padding:12px 18px;margin:4px 0}
+#december-feast :focus-visible {outline:3px solid #f5bd62;outline-offset:-3px}
+@media(max-width:680px){
+  #december-feast summary {display:grid;grid-template-columns:auto auto;gap:2px 14px;font-size:15px;text-align:left;padding:9px 12px}
+  #december-feast .feast-more {grid-area:1/2/3/3}
+}

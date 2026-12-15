@@ -9,8 +9,8 @@ const pages = JSON.parse(await readFile(path.join(root, "app", "zh-hant", "page-
 function holidayBanner(route) {
   if (!["/zh-hant/", "/zh-hant/menu/", "/zh-hant/ayce-hot-pot-calgary/"].includes(route)) return "";
   return `
-    <link rel="stylesheet" href="/december-feast.css?v=20261215-hours">
-    <script defer src="/december-feast.js?v=20261215-hours"></script>`;
+    <link rel="stylesheet" href="/december-feast.css?v=20261215-compact">
+    <script defer src="/december-feast.js?v=20261215-compact"></script>`;
 }
 
 function escapeHtml(value = "") {

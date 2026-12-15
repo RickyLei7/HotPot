@@ -3222,6 +3222,10 @@ section, #combo-specials, #hotpot-set, #soup-bases, #rice-noodles, #drinks, #app
   .site-nav { position: relative; }
 }
 
+@media (max-width: 360px) {
+  html:lang(zh) .nav-links > a { padding-inline: 4px; }
+}
+
 /* Show the current page without changing navigation or booking placement. */
 .nav-links a[aria-current="page"], .nav-more:has(a[aria-current="page"]) > summary {
   color: var(--gold);

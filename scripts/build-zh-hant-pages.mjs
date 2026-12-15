@@ -6,6 +6,13 @@ const origin = "https://centrestjhotpot.ca";
 const { directionsUrl, profileUrl } = JSON.parse(await readFile(path.join(root, "app", "map-links.json"), "utf8"));
 const pages = JSON.parse(await readFile(path.join(root, "app", "zh-hant", "page-data.json"), "utf8"));
 
+function holidayBanner(route) {
+  if (!["/zh-hant/", "/zh-hant/menu/", "/zh-hant/ayce-hot-pot-calgary/"].includes(route)) return "";
+  return `
+    <link rel="stylesheet" href="/december-feast.css?v=20261215-hours">
+    <script defer src="/december-feast.js?v=20261215-hours"></script>`;
+}
+
 function escapeHtml(value = "") {
   return String(value)
     .replaceAll("&", "&amp;")
@@ -210,7 +217,7 @@ function renderHomePage(data) {
     <link rel="stylesheet" href="/site.css?v=20261211-menu-booking" />
     <script defer src="/language-routes.js?v=20260813-bilingual"></script>
     <script defer src="/site-events.js?v=20261211-menu-booking"></script>
-    <script type="application/ld+json">${jsonLd(data)}</script>
+    <script type="application/ld+json">${jsonLd(data)}</script>${holidayBanner(data.path)}
   </head>
   <body>
     ${renderNav(data)}
@@ -281,7 +288,7 @@ function renderPage(data) {
     ${data.path === "/zh-hant/menu/" ? '<link rel="preload" as="image" href="/assets/dish-sukiyaki-540-menu.webp" media="(max-width: 760px)" fetchpriority="high" />\n    ' : ""}<link rel="stylesheet" href="/site.css?v=20261211-menu-booking" />
     <script defer src="/language-routes.js?v=20260813-bilingual"></script>
     <script defer src="/site-events.js?v=20261211-menu-booking"></script>
-    <script type="application/ld+json">${jsonLd(data)}</script>
+    <script type="application/ld+json">${jsonLd(data)}</script>${holidayBanner(data.path)}
   </head>
   <body>
     ${renderNav(data)}

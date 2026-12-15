@@ -1,7 +1,6 @@
 #december-feast {
   color:#fffaf0;
   background:#154337;
-  border-bottom:2px solid #c09955;
   text-align:center;
   font:600 16px/1.4 system-ui,sans-serif;
 }
@@ -12,12 +11,12 @@
   gap:16px;
   cursor:pointer;
   min-height:48px;
-  padding:8px 16px;
+  padding:10px 16px;
   list-style:none;
 }
 #december-feast summary::-webkit-details-marker {display:none}
 #december-feast strong {color:#ffdf9a}
-#december-feast .feast-more {font-size:14px;text-decoration:underline;text-underline-offset:3px}
+#december-feast .feast-more {white-space:nowrap;font-size:14px;text-decoration:underline;text-underline-offset:3px}
 #december-feast .feast-more::after {content:" ＋";display:inline-block}
 #december-feast [open] .feast-more::after {content:" −"}
 #december-feast details > div {margin:auto;max-width:780px;padding:0 20px 16px}
@@ -25,6 +24,40 @@
 #december-feast a {display:inline-block;color:#163d30;background:#ffebc5;border-radius:6px;text-decoration:none;padding:12px 18px;margin:4px 0}
 #december-feast :focus-visible {outline:3px solid #f5bd62;outline-offset:-3px}
 @media(max-width:680px){
-  #december-feast summary {display:grid;grid-template-columns:auto auto;gap:2px 14px;font-size:15px;text-align:left;padding:9px 12px}
+  #december-feast summary {display:grid;grid-template-columns:auto auto;gap:2px 14px;font-size:15px;text-align:left;padding:10px 12px}
   #december-feast .feast-more {grid-area:1/2/3/3}
+}
+
+#december-feast .holiday-hours {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px 24px;
+  padding:13px 14px;
+  color:#173f33;
+  background:#fcf3df;
+  border-top:1px solid #cba65e;
+  border-bottom:1px solid #cfb278;
+  font:500 15px/1.32 -apple-system,system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+#holiday-hours-title {display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:750}
+#december-feast dl {display:flex;gap:20px;margin:0}
+#december-feast dl > div {display:flex;align-items:center;gap:9px}
+#december-feast dl > div + div {border-left:1px solid #d4bd8e;padding-left:20px}
+#december-feast dd {margin:0;font-weight:750;white-space:nowrap}
+@media(max-width:1100px){
+  #december-feast .holiday-hours {flex-direction:column;font-size:14px}
+}
+@media(max-width:760px){
+  #december-feast .holiday-hours {display:block;padding:10px 16px 11px}
+  #holiday-hours-title {font-size:15px;margin-bottom:6px}
+  #december-feast dl {display:grid;gap:3px;max-width:345px;margin:auto;line-height:1.4}
+  #december-feast dl > div {justify-content:space-between;gap:2px;text-align:left}
+  #december-feast dl > div + div {padding:0;border:0}
+}
+@media(max-width:365px){
+  #december-feast summary {font-size:14px;column-gap:8px}
+  #december-feast .feast-more {font-size:13px}
 }

@@ -25,13 +25,22 @@ async function documentFor(url) {
   return files.get(filename);
 }
 // Previews must be regenerated and reviewed whenever a print master changes.
-for (const [master, preview, masterHash, previewHash] of [
+const menuHeaders = (await readFile(path.join(root, '_headers'), 'utf8')).split(/\r?\n/);
+const downloadPages = await Promise.all(['/menu/', '/ayce-hot-pot-calgary/'].map(route => documentFor(origin + route)));
+for (const [download, preview, masterHash, previewHash, legacy] of [
   ['centre-street-japanese-hotpot-menu-2026-09.pdf', 'centre-street-menu-web-20261215.pdf',
-    '8a6987f818c2042bae251d32ccc0183879b8c8e61949f14fd2b426c03b71c372', '61457b0fdc41b0de59e11bd79aae7d6a59e569f1d5fa922d6fd3afba2ee9f8d0'],
-  ['centre-street-ayce-menu-2026-08.pdf', 'centre-street-ayce-web-20261215.pdf',
+    '8a6987f818c2042bae251d32ccc0183879b8c8e61949f14fd2b426c03b71c372', '61457b0fdc41b0de59e11bd79aae7d6a59e569f1d5fa922d6fd3afba2ee9f8d0', 'centre-street-japanese-hotpot-menu.pdf'],
+  ['centre-street-ayce-menu-2026-08.pdf?v=20260824-599', 'centre-street-ayce-web-20261215.pdf',
     '21792cd8d0879021810ac88e7e2e8b975e6ff0757b9e5b9b80340fdda531a68a', '5da7c988787a0528684a5c5aae3526df75aca32d0292c276775aacbd7b60daa9'],
 ]) {
-  for (const [file, hash] of [[master, masterHash], [preview, previewHash]]) {
+  assert.ok(downloadPages.some(html => html.includes(`href="/menu/${download}"`)), 'Unlinked menu original: ' + download);
+  const [master] = download.split('?');
+  const pdfs = [[master, masterHash], [preview, previewHash]];
+  if (legacy) pdfs.push([legacy, masterHash]);
+  for (const [file, hash] of pdfs) {
+    const rule = menuHeaders.indexOf('/menu/' + file);
+    assert.ok(rule >= 0, 'Missing PDF header rule: ' + file);
+    assert.equal(menuHeaders[rule + 1]?.trim(), `Link: <${origin}/menu/${download}>; rel="canonical"`, 'Wrong PDF canonical: ' + file);
     const pdf = await readFile(path.join(root, 'menu', file));
     assert.equal(createHash('sha256').update(pdf).digest('hex'), hash, 'Review menu master and web preview together: ' + file);
   }

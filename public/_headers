@@ -1,0 +1,16 @@
+# Keep PDF downloads intact and consolidate each menu on its original download URL.
+/menu/centre-street-japanese-hotpot-menu.pdf
+  Link: <https://centrestjhotpot.ca/menu/centre-street-japanese-hotpot-menu-2026-09.pdf>; rel="canonical"
+
+/menu/centre-street-japanese-hotpot-menu-2026-09.pdf
+  Link: <https://centrestjhotpot.ca/menu/centre-street-japanese-hotpot-menu-2026-09.pdf>; rel="canonical"
+
+/menu/centre-street-menu-web-20261215.pdf
+  Link: <https://centrestjhotpot.ca/menu/centre-street-japanese-hotpot-menu-2026-09.pdf>; rel="canonical"
+
+# Retain the versioned AYCE URL already indexed by Google.
+/menu/centre-street-ayce-menu-2026-08.pdf
+  Link: <https://centrestjhotpot.ca/menu/centre-street-ayce-menu-2026-08.pdf?v=20260824-599>; rel="canonical"
+
+/menu/centre-street-ayce-web-20261215.pdf
+  Link: <https://centrestjhotpot.ca/menu/centre-street-ayce-menu-2026-08.pdf?v=20260824-599>; rel="canonical"

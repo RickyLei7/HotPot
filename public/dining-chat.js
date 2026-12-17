@@ -87,10 +87,35 @@
     document.body.classList.add('dining-chat-ready');
     resize();
   }
+  // Watch only the bottom strip occupied by the two floating controls.
+  var actionObserver;
+  function watchActions() {
+    if (actionObserver) actionObserver.disconnect();
+    actionObserver = undefined;
+    if (!current || window.innerWidth > 560 || !window.IntersectionObserver) {
+      document.body.classList.remove('actions-at-bottom');
+      return;
+    }
+    var launcher = current.root.querySelector('[data-chat-launcher]');
+    var top = Math.max(0, Math.floor(launcher.getBoundingClientRect().top) - 6);
+    var overlapping = new Set();
+    actionObserver = new IntersectionObserver(function (entries, observer) {
+      if (observer !== actionObserver) return;
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) overlapping.add(entry.target);
+        else overlapping.delete(entry.target);
+      });
+      document.body.classList.toggle('actions-at-bottom', overlapping.size > 0);
+    }, { rootMargin: '-' + top + 'px 0px 0px' });
+    var actions = document.querySelectorAll('main .hero-actions, main .ads-hero-actions, main .menu-quick-links');
+    if (!actions.length) document.body.classList.remove('actions-at-bottom');
+    actions.forEach(function (group) { actionObserver.observe(group); });
+  }
   function start() {
     var root = document.querySelector('[data-dining-helper]');
     if (current && current.root !== root) { current.close(false); current = undefined; document.body.classList.remove('dining-chat-ready'); }
     if (root) init(root);
+    watchActions();
   }
   document.addEventListener('click', function (event) {
     var target = event.target.closest && event.target.closest('[data-chat-open], .poster-thumbnail');
@@ -99,7 +124,7 @@
     else current.close(false);
   });
   document.addEventListener('hotpot:booking-opening', function () { if (current) current.close(false); });
-  window.addEventListener('resize', function () { if (current) current.resize(); }, { passive: true });
+  window.addEventListener('resize', function () { if (current) current.resize(); watchActions(); }, { passive: true });
   if (window.visualViewport) {
     ['resize', 'scroll'].forEach(function (name) { window.visualViewport.addEventListener(name, function () { if (current) current.resize(); }, { passive: true }); });
   }

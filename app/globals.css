@@ -3222,6 +3222,14 @@ section, #combo-specials, #hotpot-set, #soup-bases, #rice-noodles, #drinks, #app
   .site-nav { position: relative; }
 }
 
+/* Keep More above the chat launcher and within reach on short screens. */
+@media (max-height: 480px) {
+  .site-nav:has(.nav-more[open]) { z-index: 36; }
+  .nav-more-links { grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(288px, 90vw); }
+  .nav-more-links a { align-items: center; display: flex; justify-content: center; padding-inline: 4px; text-align: center; }
+  .nav-more-links a[href^="tel:"] { grid-column: span 2; }
+}
+
 @media (max-width: 360px) {
   html:lang(zh) .nav-links > a { padding-inline: 4px; }
 }

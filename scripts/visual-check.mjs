@@ -241,10 +241,18 @@ try {
       const posterInteraction = await page.evaluate(async () => {
         const triggers = [...document.querySelectorAll(".poster-thumbnail")];
         const posterResults = [];
+        // Hash navigation and history.back() need not finish within two frames.
+        const waitForState = async (ready) => {
+          const deadline = performance.now() + 1200;
+          while (!ready() && performance.now() < deadline) {
+            await new Promise((resolve) => requestAnimationFrame(resolve));
+          }
+        };
         for (const trigger of triggers) {
           const previousUrl = location.href;
+          const previousY = window.scrollY;
           trigger.click();
-          await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          await waitForState(() => document.querySelector(".poster-modal:target .poster-zoom"));
           const modal = document.querySelector(".poster-modal:target");
           const modalImage = modal?.querySelector(".poster-frame img");
           const opened = Boolean(modal && getComputedStyle(modal).display !== "none");
@@ -263,11 +271,13 @@ try {
           zoom?.click();
           const fitsAgain = Boolean(viewport && viewport.scrollWidth === viewport.clientWidth);
           document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
-          await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          const restored = () => location.href === previousUrl && document.activeElement === trigger &&
+            !document.querySelector(".poster-modal:target") && Math.abs(window.scrollY - previousY) <= 1;
+          await waitForState(restored);
           posterResults.push({
             opened, fullImageLoaded, zoomWorks, fitsAgain,
             closedWithEscape: !document.querySelector(".poster-modal:target"),
-            restored: location.href === previousUrl && document.activeElement === trigger,
+            restored: restored(),
           });
         }
         return { triggerCount: triggers.length, posterResults };
@@ -325,7 +335,7 @@ try {
         if (!poster.opened) routeFailures.push(`poster ${index + 1} did not open`);
         if (!poster.fullImageLoaded) routeFailures.push(`poster ${index + 1} full image did not load`);
         if (!poster.zoomWorks || !poster.fitsAgain) routeFailures.push(`poster ${index + 1} did not zoom and fit within the screen`);
-        if (!poster.restored) routeFailures.push(`poster ${index + 1} did not restore the previous URL and focus`);
+        if (!poster.restored) routeFailures.push(`poster ${index + 1} did not restore the previous URL, focus and scroll position`);
         if (!poster.closedWithEscape) routeFailures.push(`poster ${index + 1} did not close with Escape`);
       });
       if (["/", "/zh-hant/"].includes(pathname)) {
@@ -362,6 +372,33 @@ try {
           }
         }
         if (Math.abs(navTopAfterScroll ?? 999) > 1) routeFailures.push("sticky header left viewport top");
+      }
+
+      if (viewport.isMobile && ["/", "/zh-hant/"].includes(pathname)) {
+        // Put the primary actions under the normal position of the floating controls.
+        await page.setViewportSize({ width: 320, height: 480 });
+        const actions = page.locator(".booking-actions").first();
+        await actions.evaluate((row) => scrollBy(0, row.getBoundingClientRect().bottom - innerHeight + 8));
+        const floating = page.locator(".dining-chat-launcher");
+        await floating.waitFor({ state: "hidden", timeout: 2000 });
+        const blockedActions = await actions.evaluate((row) =>
+          [...row.querySelectorAll("a")].filter((link) => {
+            const rect = link.getBoundingClientRect();
+            return !link.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
+          }).map((link) => link.textContent.trim()));
+        if (blockedActions.length) routeFailures.push(`floating controls cover actions: ${blockedActions.join(", ")}`);
+        await actions.evaluate((row) => row.scrollIntoView({ block: "center" }));
+        await floating.waitFor({ state: "visible", timeout: 2000 });
+        await page.evaluate(() => scrollTo(0, 0));
+        await page.setViewportSize({ width: 568, height: 320 });
+        await page.locator(".nav-more summary").click();
+        const blocked = await page.locator(".nav-more-links a").evaluateAll((links) =>
+          links.filter((link) => {
+            const rect = link.getBoundingClientRect();
+            return rect.left < 0 || rect.right > innerWidth || rect.top < 0 || rect.bottom > innerHeight ||
+              !link.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
+          }).map((link) => link.textContent.trim()));
+        if (blocked.length) routeFailures.push(`landscape More links blocked: ${blocked.join(", ")}`);
       }
 
       const result = { viewport: viewport.name, pathname, screenshotPath, ...data, navTopAfterScroll, mobileInteraction, posterInteraction, failures: routeFailures };

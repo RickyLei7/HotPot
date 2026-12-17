@@ -39,6 +39,7 @@ body.poster-open .dining-helper, body:has([data-reservation-dialog]) .dining-hel
   .dining-chat-modal .reserve-sticky, .dining-chat-modal .dining-chat-launcher { visibility: hidden; pointer-events: none; }
 }
 @media (max-width: 560px) {
+  .actions-at-bottom .reserve-sticky, .actions-at-bottom .dining-chat-launcher { visibility: hidden; pointer-events: none; }
   .dining-chat-ready .reserve-sticky-phone { display: none; }
   .dining-chat-ready .reserve-sticky-book { opacity: 1; pointer-events: auto; transform: none; }
   .dining-helper .dining-chat-launcher { bottom: max(8px, env(safe-area-inset-bottom)); left: calc(58% + 6px); right: 14px; min-height: 46px; padding: 8px 10px; font-size: 15px !important; text-align: center; }

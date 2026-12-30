@@ -510,6 +510,7 @@
 
   function attributedBookingUrl() {
     var url = new URL(bookingUrl);
+    url.searchParams.set("lang", pageLanguage());
     var details = bookingAttribution();
     Object.keys(details).forEach(function (key) {
       if (details[key]) url.searchParams.set(key, details[key]);
@@ -532,7 +533,7 @@
     lastBookingLink = link;
     var returnTrigger = link.closest("[data-dining-helper]") ? document.querySelector("[data-chat-launcher]") || link : link;
     document.dispatchEvent(new Event("hotpot:booking-opening"));
-    if (!reservationModalPromise) reservationModalPromise = import("/reservation-modal.js?v=20261211-progress");
+    if (!reservationModalPromise) reservationModalPromise = import("/reservation-modal.js?v=20261230-language");
     reservationModalPromise.then(function (module) {
       module.openReservationModal({ trigger: returnTrigger, language: pageLanguage(), attribution: bookingAttribution() });
     }).catch(function () {

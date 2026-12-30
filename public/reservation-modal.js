@@ -19,7 +19,7 @@ function loadStyles() {
   if (document.querySelector("link[data-reservation-modal-styles]")) return;
   const link = document.createElement("link");
   link.rel = "stylesheet";
-  link.href = "/reservation-modal.css?v=20261029-iphone";
+  link.href = "/reservation-modal.css?v=20261230-language";
   link.dataset.reservationModalStyles = "";
   document.head.append(link);
 }
@@ -66,6 +66,7 @@ function requestClose() {
   if (!modal.dirty) return closeModal();
   modal.frame.inert = true;
   modal.root.querySelector("[data-reservation-close]").inert = true;
+  modal.root.querySelector(".reservation-languages").inert = true;
   modal.discard.hidden = false;
   modal.discard.querySelector("button").focus();
 }
@@ -87,30 +88,34 @@ function loadFrame(current) {
 export function openReservationModal({ trigger, language = "en", attribution = {} }) {
   if (modal) return modal.root;
   loadStyles();
-  const isZhHant = language === "zh-Hant";
+  const initial = language === "zh-Hant" ? "zh-Hant" : "en";
   const scrollY = window.scrollY;
-  const directUrl = bookingUrlWithAttribution(BOOKING_URL, attribution);
-  const embedUrl = bookingUrlWithAttribution(EMBED_URL, attribution);
+  const directUrl = bookingUrlWithAttribution(BOOKING_URL + "?lang=" + initial, attribution);
+  const embedUrl = bookingUrlWithAttribution(EMBED_URL + "?lang=" + initial, attribution);
   const root = document.createElement("div");
   root.className = "reservation-dialog-root";
   root.dataset.reservationDialog = "";
   root.innerHTML = `
     <div class="reservation-dialog-backdrop" data-reservation-dialog-backdrop=""></div>
     <section class="reservation-dialog" role="dialog" aria-modal="true" aria-labelledby="reservation-dialog-title" tabindex="-1">
-      <h2 id="reservation-dialog-title">${isZhHant ? "網上訂位" : "Reserve a table"}</h2>
-      <button class="reservation-dialog-close" type="button" data-reservation-close="" aria-label="${isZhHant ? "關閉訂位視窗" : "Close booking dialog"}">×</button>
-      <p class="reservation-dialog-loading" data-reservation-loading="">${isZhHant ? "正在載入訂位系統…" : "Loading booking…"}</p>
-      <div class="reservation-dialog-problem" data-reservation-problem="" hidden>
-        <p>${isZhHant ? "訂位系統載入時間較長。" : "Booking is taking longer than expected."}</p>
-        <button type="button" data-reservation-retry="">${isZhHant ? "再試一次" : "Try again"}</button>
-        <a href="${directUrl}" data-reservation-direct>${isZhHant ? "直接開啟訂位頁" : "Open booking page"}</a>
-        <a href="tel:+14034553188">${isZhHant ? "致電 (403) 455-3188" : "Call (403) 455-3188"}</a>
+      <h2 id="reservation-dialog-title"></h2>
+      <div class="reservation-languages" role="group">
+        <button type="button" lang="en" aria-label="English">EN</button>
+        <button type="button" lang="zh-Hant" aria-label="繁體中文">中文</button>
       </div>
-      <iframe title="${isZhHant ? "網上訂位" : "Online booking"}" sandbox="${SANDBOX}"></iframe>
+      <button class="reservation-dialog-close" type="button" data-reservation-close="" aria-label="">×</button>
+      <p class="reservation-dialog-loading" data-reservation-loading=""></p>
+      <div class="reservation-dialog-problem" data-reservation-problem="" hidden>
+        <p></p>
+        <button type="button" data-reservation-retry=""></button>
+        <a href="${directUrl}" data-reservation-direct></a>
+        <a href="tel:+14034553188"></a>
+      </div>
+      <iframe title="" sandbox="${SANDBOX}"></iframe>
       <div class="reservation-dialog-discard" data-reservation-discard="" role="alertdialog" aria-modal="true" aria-labelledby="reservation-discard-title" hidden>
-        <p id="reservation-discard-title">${isZhHant ? "要放棄尚未完成的訂位嗎？" : "Discard your unfinished booking?"}</p>
-        <button type="button">${isZhHant ? "繼續訂位" : "Continue booking"}</button>
-        <button type="button">${isZhHant ? "放棄填寫" : "Discard form"}</button>
+        <p id="reservation-discard-title"></p>
+        <button type="button"></button>
+        <button type="button"></button>
       </div>
     </section>`;
   document.body.append(root);
@@ -139,12 +144,41 @@ export function openReservationModal({ trigger, language = "en", attribution = {
   document.body.style.width = "100%";
   document.body.style.overflow = "hidden";
 
+  // The iframe owns the fields. Never reload it to change language.
+  const languages = root.querySelector(".reservation-languages");
+  const direct = current.problem.querySelector("[data-reservation-direct]");
+  function setLanguage(lang) {
+    const zh = lang === "zh-Hant";
+    current.language = lang;
+    root.lang = lang;
+    languages.setAttribute("aria-label", zh ? "語言" : "Language");
+    for (const button of languages.children) button.setAttribute("aria-pressed", String(button.lang === lang));
+    root.querySelector("h2").textContent = zh ? "網上訂位" : "Reserve a table";
+    root.querySelector("[data-reservation-close]").setAttribute("aria-label", zh ? "關閉訂位視窗" : "Close booking dialog");
+    frame.title = zh ? "網上訂位" : "Online booking";
+    current.loading.textContent = zh ? "正在載入訂位系統…" : "Loading booking…";
+    current.problem.querySelector("p").textContent = zh ? "訂位系統載入時間較長。" : "Booking is taking longer than expected.";
+    current.problem.querySelector("button").textContent = zh ? "再試一次" : "Try again";
+    current.problem.querySelector("a[href^='tel:']").textContent = zh ? "致電 (403) 455-3188" : "Call (403) 455-3188";
+    direct.textContent = zh ? "直接開啟訂位頁" : "Open booking page";
+    current.discard.querySelector("p").textContent = zh ? "要放棄尚未完成的訂位嗎？" : "Discard your unfinished booking?";
+    current.discard.querySelector("button").textContent = zh ? "繼續訂位" : "Continue booking";
+    current.discard.querySelector("button:last-child").textContent = zh ? "放棄填寫" : "Discard form";
+    const fallback = new URL(directUrl);
+    fallback.searchParams.set("lang", lang);
+    direct.href = fallback.href;
+    if (current.ready) frame.contentWindow.postMessage({type: "booking:language", lang}, BOOKING_ORIGIN);
+  }
+  for (const button of languages.children) button.onclick = () => setLanguage(button.lang);
+  setLanguage(initial);
   current.onMessage = (event) => {
     if (!isTrustedMessage(event, frame)) return;
     const data = event.data;
     if (data.type === "booking:ready") {
       if (current.ready) return;
       current.ready = true;
+      current.problem.hidden = true;
+      setLanguage(current.language);
       current.loading.hidden = true;
       window.clearTimeout(current.timeout);
       window.dispatchEvent(new Event("hotpot:booking_form_ready"));
@@ -179,7 +213,7 @@ export function openReservationModal({ trigger, language = "en", attribution = {
   window.addEventListener("keydown", current.onKeydown);
   root.querySelector("[data-reservation-close]").addEventListener("click", requestClose);
   root.querySelector("[data-reservation-retry]").addEventListener("click", () => loadFrame(current));
-  current.discard.querySelector("button").addEventListener("click", () => { current.discard.hidden = true; current.frame.inert = false; current.root.querySelector("[data-reservation-close]").inert = false; current.frame.focus(); });
+  current.discard.querySelector("button").addEventListener("click", () => { current.discard.hidden = true; languages.inert = false; current.frame.inert = false; current.root.querySelector("[data-reservation-close]").inert = false; current.frame.focus(); });
   current.discard.querySelectorAll("button")[1].addEventListener("click", closeModal);
   root.querySelector(".reservation-dialog").focus({ preventScroll: true });
   loadFrame(current);

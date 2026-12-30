@@ -158,6 +158,7 @@ test("online booking opens a safe same-page dialog while phone and direct-link f
     assert.equal(await launcher.count(), 1, "the online booking link is present");
     const launcherUrl = new URL(await launcher.getAttribute("href"));
     assert.equal(launcherUrl.origin + launcherUrl.pathname, `${bookingOrigin}/book`);
+    assert.equal(launcherUrl.searchParams.get("lang"), "en");
     assert.equal(launcherUrl.searchParams.get("source"), "google");
     assert.equal(launcherUrl.searchParams.get("campaignName"), "test");
     assert.equal(launcherUrl.searchParams.get("content"), "ad-one");
@@ -186,6 +187,12 @@ test("online booking opens a safe same-page dialog while phone and direct-link f
     }
     const embeddedUrl = new URL(await page.locator("[data-reservation-dialog] iframe").getAttribute("src"));
     assert.equal(embeddedUrl.origin + embeddedUrl.pathname, `${bookingOrigin}/embed/book`);
+    assert.equal(embeddedUrl.searchParams.get("lang"), "en");
+    await dialog.locator('button[lang="zh-Hant"]').click();
+    assert.equal(await dialog.locator('h2').textContent(), "網上訂位");
+    assert.equal(await dialog.locator('iframe').getAttribute("src"), embeddedUrl.href, "no reload on switch");
+    assert.equal(new URL(await dialog.locator('[data-reservation-direct]').getAttribute("href")).searchParams.get("lang"), "zh-Hant");
+    await dialog.locator('button[lang="en"]').click();
     assert.equal(embeddedUrl.searchParams.get("content"), "ad-one");
     assert.equal(await page.locator("[data-reservation-dialog] iframe").getAttribute("sandbox"), "allow-forms allow-scripts allow-same-origin allow-popups");
     assert.equal(await page.locator("[data-reservation-problem] a[data-reservation-direct]").getAttribute("data-reservation-direct"), "");

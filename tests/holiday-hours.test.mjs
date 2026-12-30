@@ -5,7 +5,7 @@ import { chromium } from "playwright";
 
 const script = fileURLToPath(new URL("../public/december-feast.js", import.meta.url));
 
-test("the December offer expires one Calgary midnight before holiday hours", async (t) => {
+test("only holiday hours remain, switch to New Year’s Day, then expire at Calgary midnight", async (t) => {
   const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_EXECUTABLE_PATH });
   t.after(() => browser.close());
 
@@ -20,24 +20,20 @@ test("the December offer expires one Calgary midnight before holiday hours", asy
     const evening = lang === "en-CA" ? "5–10:30 PM" : "17:00–22:30";
     const noon = lang === "en-CA" ? "Noon–10:30 PM" : "12:00–22:30";
     assert.deepEqual(await times.allTextContents(), [evening, noon, evening]);
-    assert.match(await banner.innerText(), /\$36\.99/);
-    assert.doesNotMatch(await banner.textContent(), /tax|稅|税/i);
-    const hoursButton = banner.locator('[aria-controls="holiday-hours"]');
-    const detailsButton = banner.locator('[aria-controls="feast-details"]');
+    assert.doesNotMatch(await banner.textContent(), /36\.99|Christmas Special|聖誕聚餐|tax|稅|税/i);
+    assert.equal(await banner.locator("a, #feast-details, [aria-controls='feast-details']").count(), 0);
+    assert.equal(await banner.locator("button").count(), 1);
+    const hoursButton = banner.getByRole("button", { name: lang === "en-CA" ? "Holiday Hours" : "節日營業時間" });
+    assert.equal(await hoursButton.getAttribute("aria-controls"), "holiday-hours");
+    assert.equal(await hoursButton.getAttribute("aria-expanded"), "false");
     assert.equal(await times.first().isVisible(), false);
-    assert.equal(await banner.locator("a").isVisible(), false);
     await hoursButton.press("Enter");
     assert.equal(await hoursButton.getAttribute("aria-expanded"), "true");
     assert.equal(await times.first().isVisible(), true);
     await hoursButton.press("Space");
-    assert.equal(await times.first().isVisible(), false);
-    await hoursButton.press("Enter");
-    await detailsButton.press("Enter");
     assert.equal(await hoursButton.getAttribute("aria-expanded"), "false");
     assert.equal(await times.first().isVisible(), false);
-    assert.equal(await banner.locator("a").isVisible(), true);
-    assert.equal(await banner.locator("a").getAttribute("href"), "https://reservation.centrestjhotpot.ca/book");
-
+    await hoursButton.press("Enter");
     await page.clock.fastForward(1000);
     assert.equal(await banner.locator("button, a").count(), 0);
     assert.equal(await banner.textContent(), lang === "en-CA" ? "New Year’s Day · 5–10:30 PM" : "元旦營業時間 · 17:00–22:30");

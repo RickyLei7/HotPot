@@ -17,7 +17,7 @@ Currency: Canadian dollars (CAD).
 - Email: info@centrestjhotpot.ca
 - Monday–Friday: 17:00–22:30
 - Saturday–Sunday: 12:00–22:30
-- Dining format: each guest has an individual hot pot and chooses a soup base.
+- Dining format: each guest chooses a soup base for their own pot. Diners at the same table can choose different broths.
 - [Source](https://centrestjhotpot.ca/restaurant-info/)
 - [繁體中文官方資料](https://centrestjhotpot.ca/zh-hant/restaurant-info/)
 
@@ -25,7 +25,7 @@ Currency: Canadian dollars (CAD).
 
 | Option | Price | Includes |
 | --- | --- | --- |
-| All-You-Can-Eat Hot Pot / 火鍋吃到飽 | $28.99 per adult | One of 15 soup bases. AAA beef, lamb, pork or chicken ordered through the server. |
+| All-You-Can-Eat Hot Pot / 火鍋吃到飽 | $28.99 per adult | Includes one of 15 soup bases per diner. Snacks, drinks and tax are extra. AAA beef, lamb, pork or chicken ordered through the server. |
 | Personal Hot Pot / 個人火鍋 | $19.99 | One soup base, a large vegetable set, one meat and one rice or noodle side. |
 | 19 AYCE Snacks Upgrade / 19 款小吃任點升級 | +$5.99 per person | Optional upgrade for AYCE diners. Everyone at the same table must upgrade. |
 | Solo Hot Pot Combo / 單人套餐 | $24.99 | One personal hot pot and one drink. |

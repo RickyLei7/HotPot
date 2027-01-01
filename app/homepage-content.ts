@@ -96,9 +96,9 @@ export const homepageContent: { en: HomepageContent; zhHant: HomepageContent } =
   en: {
     navPath: "/",
     ayce: {
-      eyebrow: "All-you-can-eat hot pot",
+      eyebrow: "All-you-can-eat · Tuxedo Park",
       title: "$28.99 Hot Pot in Calgary",
-      lead: "Your own pot. Choose 1 of 15 soup bases, then order AAA beef, lamb, pork or chicken through your server.",
+      lead: "One pot per person. Pick your own broth from 15 choices, then order AAA beef, lamb, pork or chicken.",
       detail: "Your soup base is included. Come for a relaxed family dinner, a table with friends, or a group meal on Centre Street.",
       reserve: "Book Online",
       menu: "View Menu",
@@ -170,9 +170,9 @@ export const homepageContent: { en: HomepageContent; zhHant: HomepageContent } =
   zhHant: {
     navPath: "/zh-hant/",
     ayce: {
-      eyebrow: "卡加利一人一鍋",
+      eyebrow: "卡加利 · Tuxedo Park",
       title: "$28.99 火鍋吃到飽",
-      lead: "15 款湯底任選，AAA 牛肉、羊肉、豬肉或雞肉由服務員協助下單。",
+      lead: "一人一鍋，15 款湯底各自選。涮 AAA 牛肉、羊肉、豬肉或雞肉。",
       detail: "鍋底已包含在價格內，適合家庭聚餐、朋友相聚與多人用餐。",
       reserve: "網上訂位",
       menu: "查看菜單",

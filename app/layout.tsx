@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://centrestjhotpot.ca"),
   title: "Japanese Hot Pot in Calgary | $28.99 AYCE at Centre Street",
   description:
-    "All-you-can-eat hot pot in Calgary for $28.99 per person. Choose one of 15 broths for your own pot, or try a $19.99 personal set. See the menu and book online.",
+    "All-you-can-eat hot pot in Tuxedo Park, Calgary. $28.99 per person includes your own pot and one of 15 broths. Personal sets are $19.99. Book online.",
   robots: {
     index: true,
     follow: true,
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Japanese Hot Pot in Calgary | $28.99 AYCE at Centre Street",
     description:
-      "All-you-can-eat hot pot in Calgary for $28.99 per person. Choose one of 15 broths for your own pot, or try a $19.99 personal set. See the menu and book online.",
+      "All-you-can-eat hot pot in Tuxedo Park, Calgary. $28.99 per person includes your own pot and one of 15 broths. Personal sets are $19.99. Book online.",
     url: "https://centrestjhotpot.ca/",
     siteName: "Centre Street Japanese HotPot",
     images: ["/assets/dish-sukiyaki.webp"],
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Japanese Hot Pot in Calgary | $28.99 AYCE at Centre Street",
     description:
-      "All-you-can-eat hot pot in Calgary for $28.99 per person. Choose one of 15 broths for your own pot, or try a $19.99 personal set. See the menu and book online.",
+      "All-you-can-eat hot pot in Tuxedo Park, Calgary. $28.99 per person includes your own pot and one of 15 broths. Personal sets are $19.99. Book online.",
     images: ["/assets/dish-sukiyaki.webp"],
   },
   icons: {

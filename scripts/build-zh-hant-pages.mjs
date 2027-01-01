@@ -6,6 +6,10 @@ const origin = "https://centrestjhotpot.ca";
 const { directionsUrl, profileUrl } = JSON.parse(await readFile(path.join(root, "app", "map-links.json"), "utf8"));
 const pages = JSON.parse(await readFile(path.join(root, "app", "zh-hant", "page-data.json"), "utf8"));
 
+const orderingAssets = `
+    <link rel="stylesheet" href="/order-online.css?v=20270101" />
+    <script defer src="/order-online.js?v=20270101"></script>`;
+
 function holidayBanner(route) {
   if (!["/zh-hant/", "/zh-hant/menu/", "/zh-hant/ayce-hot-pot-calgary/"].includes(route)) return "";
   return `
@@ -216,7 +220,7 @@ function renderHomePage(data) {
     <link rel="preload" as="image" fetchpriority="high" href="/assets/dish-sukiyaki-640.webp" imagesrcset="/assets/dish-sukiyaki-320.webp 320w, /assets/dish-sukiyaki-640.webp 640w, /assets/dish-sukiyaki-768.webp 768w, /assets/dish-sukiyaki-1024-home.webp 1024w" imagesizes="(max-width: 560px) calc(100vw - 32px), (max-width: 622px) 90vw, (max-width: 1100px) 560px, (max-width: 1333px) 42vw, 560px" />
     <link rel="stylesheet" href="/site.css?v=20261211-menu-booking" />
     <script defer src="/language-routes.js?v=20260813-bilingual"></script>
-    <script defer src="/site-events.js?v=20261211-menu-booking"></script>
+    <script defer src="/site-events.js?v=20261211-menu-booking"></script>${orderingAssets}
     <script type="application/ld+json">${jsonLd(data)}</script>${holidayBanner(data.path)}
   </head>
   <body>
@@ -287,7 +291,7 @@ function renderPage(data) {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     ${data.path === "/zh-hant/menu/" ? '<link rel="preload" as="image" href="/assets/dish-sukiyaki-540-menu.webp" media="(max-width: 760px)" fetchpriority="high" />\n    ' : ""}<link rel="stylesheet" href="/site.css?v=20261211-menu-booking" />
     <script defer src="/language-routes.js?v=20260813-bilingual"></script>
-    <script defer src="/site-events.js?v=20261211-menu-booking"></script>
+    <script defer src="/site-events.js?v=20261211-menu-booking"></script>${data.path === "/zh-hant/menu/" ? orderingAssets : ""}
     <script type="application/ld+json">${jsonLd(data)}</script>${holidayBanner(data.path)}
   </head>
   <body>

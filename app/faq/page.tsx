@@ -4,7 +4,7 @@ import { SiteNav } from "../site-nav";
 export const metadata: Metadata = {
   title: "Calgary Hot Pot FAQ | Prices, Hours & Online Booking",
   description:
-    "Plan your visit to Centre Street Japanese HotPot: $28.99 AYCE, $19.99 personal hot pot, kids prices, soup bases, hours, directions and online booking.",
+    "Compare $28.99 all-you-can-eat and $19.99 personal hot pot at Centre Street in Calgary. Check kids’ prices, group seating, hours and how to book.",
   alternates: {
     canonical: "/faq/",
     languages: {
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Calgary Hot Pot FAQ | Prices, Hours & Online Booking",
     description:
-      "Plan your visit to Centre Street Japanese HotPot: $28.99 AYCE, $19.99 personal hot pot, kids prices, soup bases, hours, directions and online booking.",
+      "Compare $28.99 all-you-can-eat and $19.99 personal hot pot at Centre Street in Calgary. Check kids’ prices, group seating, hours and how to book.",
     url: "https://centrestjhotpot.ca/faq/",
     images: ["/assets/dish-spicy-640-perf.webp"],
   },
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 const faqs = [
   [
     "How much is all-you-can-eat hot pot in Calgary?",
-    "AYCE hot pot is $28.99 per person. Choose from 15 soup bases; soup base is included. Order AAA beef, lamb, pork or chicken through your server.",
+    "At Centre Street Japanese HotPot in Calgary, all-you-can-eat hot pot is $28.99 per person. Each guest chooses one of 15 included soup bases. Order AAA beef, lamb, pork or chicken through your server.",
     "/ayce-hot-pot-calgary/",
     "See AYCE details"
   ],
@@ -52,6 +52,18 @@ const faqs = [
     "Book online and check the result page. Your table is booked when it says “Confirmed”. If confirmation is pending, wait for our confirmation or call (403) 455-3188 before visiting.",
     "https://reservation.centrestjhotpot.ca/book",
     "Book Online"
+  ],
+  [
+    "Can our group sit together?",
+    "Our tables are fixed, so groups of 5 or more may be seated at separate tables. Add a seating request when you book or call us to discuss your group.",
+    "tel:+14034553188",
+    "Call (403) 455-3188"
+  ],
+  [
+    "How long will you hold my table?",
+    "We hold your table for 10 minutes after your confirmed booking time. If you’re running late, please call us.",
+    "tel:+14034553188",
+    "Call the restaurant"
   ],
   [
     "What are your opening hours?",
@@ -89,7 +101,7 @@ export default function FaqPage() {
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    dateModified: "2026-10-26",
+    dateModified: "2027-01-01",
     mainEntity: faqs.map(([question, answer]) => ({
       "@type": "Question",
       name: question,
@@ -111,9 +123,9 @@ export default function FaqPage() {
       <section className="page-hero faq-page-hero">
         <div>
           <p className="eyebrow">FAQ</p>
-          <h1>Hot Pot Reservations & Visit FAQs</h1>
+          <h1>Hot Pot Prices &amp; Reservations</h1>
           <p className="hero-text">
-            Quick answers about the menu, reservations, groups, hours, and location.
+            Check kids’ prices, group seating and opening hours before you book.
           </p>
         </div>
       </section>

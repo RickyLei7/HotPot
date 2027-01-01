@@ -75,6 +75,9 @@ for (const url of urls) {
   assert.ok(html.includes(`rel="canonical" href="${url}"`), `${url}: canonical mismatch`);
   assert.doesNotMatch(html, /name="robots"[^>]*content="[^"]*noindex/, `${url}: sitemap includes noindex page`);
   const body = html.split('</head>')[1];
+  const copy = clean(body);
+  assert.doesNotMatch(copy, /100\s*(?:cm|公分|厘米)\s*以下免費/i, `${url}: free admission only applies below 100 cm`);
+  assert.doesNotMatch(copy, /(?:加稅|稅另計|\btax(?:es)?\b)/i, `${url}: remove extra tax wording from guest copy`);
   for (const [, href] of body.matchAll(/href="([^"]+)"/g)) {
     const target = new URL(href.replace(/&amp;/g, '&'), url);
     if (target.hostname === 'www.google.com' && target.pathname.startsWith('/maps/dir')) {
@@ -128,6 +131,7 @@ const referencePages = [
 assert.match(referencePages[0][1], /^#\s+\S/m, 'llms.txt: missing document heading');
 assert.match(referencePages[0][1], /\[[^\]]+\]\(https:\/\/centrestjhotpot\.ca\/[^)\s]*\)/, 'llms.txt: official sources must be Markdown links');
 for (const [label, text] of referencePages) {
+  assert.doesNotMatch(text, /(?:加稅|稅另計|\btax(?:es)?\b)/i, `${label}: remove extra tax wording`);
   for (const key of ['ayce', 'personal', 'snacks', 'solo', 'couple']) {
     const price = `$${(diningPrices[key] / 100).toFixed(2)}`;
     assert.ok(text.includes(price), `${label}: missing current ${key} price ${price}`);

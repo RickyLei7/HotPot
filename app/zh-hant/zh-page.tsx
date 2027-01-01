@@ -156,7 +156,10 @@ export function ZhPage({ data }: { data: ZhPageData }) {
             </a>
           ) : (
             <div className="localized-hero-media">
-              <img src={data.image} srcSet={data.imageSrcSet} sizes={data.imageSizes} alt={data.imageAlt} width="1024" height="910" fetchPriority="high" decoding="async" />
+              <picture>
+                {data.imageMobile && <source media="(max-width: 560px)" srcSet={data.imageMobile} />}
+                <img src={data.image} srcSet={data.imageSrcSet} sizes={data.imageSizes} alt={data.imageAlt} width="1024" height="910" fetchPriority="high" decoding="async" />
+              </picture>
             </div>
           )
         )}

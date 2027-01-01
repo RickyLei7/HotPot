@@ -1,5 +1,5 @@
 {
-  "version": "9a536b48951c697d",
+  "version": "91dbca609c70c881",
   "prices": {
     "ayce": 2899,
     "snacks": 599,
@@ -36,7 +36,7 @@
     },
     "kids": {
       "en": "AYCE children’s prices are based on height: under 100 cm free; 100–140 cm $12.99; over 140 cm adult price.",
-      "zh": "火鍋自助兒童收費按身高：100厘米以下免費；100至140厘米 $12.99；超過140厘米按成人收費。",
+      "zh": "火鍋自助兒童收費按身高：身高未滿100公分免費，100至140公分 $12.99，超過140公分按成人收費。",
       "path": "/ayce-hot-pot-calgary/"
     },
     "hours": {

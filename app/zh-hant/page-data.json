@@ -214,7 +214,7 @@
         "eyebrow": "火鍋自助",
         "title": "$28.99 鍋底包含在內",
         "paragraphs": [
-          "肉品包括 AAA 牛肉、羊肉、豬肉與雞肉，每份 100g，由服務員協助下單。19 款小吃任點升級為 +$5.99／人，同桌客人必須一起升級。兒童身高 100cm 以下免費，100-140cm 為 $12.99，超過 140cm 為成人價。"
+          "肉品包括 AAA 牛肉、羊肉、豬肉與雞肉，每份 100g，由服務員協助下單。19 款小吃任點升級為 +$5.99／人，同桌客人必須一起升級。兒童身高未滿 100 公分免費，100–140 公分 $12.99，超過 140 公分按成人價收費。"
         ],
         "cards": [
           {
@@ -520,11 +520,11 @@
     "path": "/zh-hant/faq/",
     "englishPath": "/faq/",
     "schemaType": "FAQPage",
-    "title": "鼎鑽火鍋常見問題｜訂位、火鍋自助與地址",
-    "description": "卡加利鼎鑽火鍋用餐資訊：$28.99 火鍋自助、$19.99 個人火鍋、+$5.99 小吃升級、兒童收費、15 款湯底、營業時間、地址與網上訂位。",
+    "title": "卡加利火鍋常見問題｜吃到飽價格、兒童收費與訂位｜鼎鑽火鍋",
+    "description": "鼎鑽火鍋吃到飽每位 $28.99，個人火鍋 $19.99。查看兒童身高收費、多人聚餐座位安排、訂位保留時間及卡加利門店營業時間。",
     "eyebrow": "常見問題",
     "h1": "火鍋價格與訂位資訊",
-    "lead": "先看價格、兒童收費與營業時間，再網上訂位。",
+    "lead": "查詢兒童收費、多人聚餐座位安排及訂位保留時間。",
     "image": "/assets/dish-spicy.webp",
     "imageAlt": "鼎鑽火鍋麻辣鍋與火鍋配料",
     "actions": [
@@ -560,8 +560,8 @@
     "sections": [],
     "faqs": [
       {
-        "question": "火鍋自助多少錢？",
-        "answer": "火鍋自助為每位 $28.99，包含鍋底。15 款湯底任選；AAA 牛肉、羊肉、豬肉與雞肉由服務員協助下單。",
+        "question": "卡加利鼎鑽火鍋吃到飽多少錢？",
+        "answer": "吃到飽每位 $28.99，已含鍋底。每人可從 15 款湯底中選一款，並向服務員加點 AAA 牛肉、羊肉、豬肉或雞肉。",
         "href": "/zh-hant/ayce-hot-pot-calgary/",
         "label": "查看火鍋自助"
       },
@@ -579,7 +579,7 @@
       },
       {
         "question": "兒童火鍋自助如何收費？",
-        "answer": "身高 100cm 以下免費；100–140cm 為 $12.99；超過 140cm 按成人價收費。",
+        "answer": "身高未滿 100 公分免費，100–140 公分 $12.99，超過 140 公分按成人價收費。",
         "href": "/zh-hant/ayce-hot-pot-calgary/",
         "label": "查看兒童收費"
       },
@@ -588,6 +588,18 @@
         "answer": "可網上訂位，並查看結果頁；顯示「已確認」才代表訂位成功。若仍待確認，請等候餐廳確認，或在到店前致電 (403) 455-3188。",
         "href": "https://reservation.centrestjhotpot.ca/book",
         "label": "網上訂位"
+      },
+      {
+        "question": "多人聚餐可以坐在一起嗎？",
+        "answer": "本店桌位固定，5 位或以上可能需要分桌。可在訂位時備註座位需求，我們會盡量安排，恕無法保證。",
+        "href": "tel:+14034553188",
+        "label": "致電 (403) 455-3188"
+      },
+      {
+        "question": "訂位後會保留座位多久？",
+        "answer": "訂位確認後，座位保留至預訂時間後 10 分鐘。如會晚到，請致電餐廳。",
+        "href": "tel:+14034553188",
+        "label": "致電餐廳"
       },
       {
         "question": "營業時間是什麼？",
@@ -620,9 +632,10 @@
         "label": "查看第一次用餐指南"
       }
     ],
-    "dateModified": "2026-10-26",
+    "dateModified": "2027-01-01",
     "imageSrcSet": "/assets/dish-spicy-320.webp 320w, /assets/dish-spicy-640-perf.webp 640w, /assets/dish-spicy.webp 1024w",
-    "imageSizes": "(max-width: 760px) min(360px, calc(100vw - 36px)), (max-width: 1100px) 520px, (max-width: 1400px) 42vw, 560px"
+    "imageSizes": "(max-width: 760px) min(360px, calc(100vw - 36px)), (max-width: 1100px) 520px, (max-width: 1400px) 42vw, 560px",
+    "imageMobile": "/assets/dish-spicy-640-perf.webp"
   },
   "contact": {
     "path": "/zh-hant/contact/",
@@ -714,7 +727,7 @@
     "description": "鼎鑽火鍋官方餐廳資料：卡加利地址、電話、營業時間、$28.99 火鍋自助、15 款湯底、菜單、訂位方式及適合用餐情境。",
     "eyebrow": "官方餐廳資料",
     "h1": "鼎鑽火鍋地址 營業時間與價格",
-    "lead": "地址、營業時間、菜單重點、價格和訂位方式，都整理在這一頁。",
+    "lead": "卡加利 Tuxedo Park，一人一鍋，火鍋自助每位成人 $28.99，已含 15 款湯底任選一款。小吃及飲料另計。",
     "image": "/assets/brand-logo-wide.webp",
     "imageAlt": "Centre Street Japanese HotPot 鼎鑽火鍋標誌",
     "actions": [
@@ -769,8 +782,8 @@
             "text": "可網上訂位；家庭、朋友、團體及週末用餐也可提前致電。"
           },
           {
-            "title": "適合誰",
-            "text": "適合第一次吃火鍋、一人一鍋、家庭晚餐、朋友聚會與多人用餐。"
+            "title": "同桌各選湯底",
+            "text": "每人都有自己的鍋，你選麻辣，朋友也能選番茄或味噌。"
           }
         ]
       },
@@ -778,7 +791,7 @@
         "eyebrow": "火鍋自助資料",
         "title": "$28.99 包含鍋底",
         "paragraphs": [
-          "肉品由服務員協助下單。19 款小吃任點升級 +$5.99／人，同桌客人必須一起升級。兒童 100cm 以下免費，100-140cm 為 $12.99，超過 140cm 為成人價。"
+          "肉品由服務員協助下單。19 款小吃任點升級 +$5.99／人，同桌客人必須一起升級。兒童身高未滿 100 公分免費，100–140 公分 $12.99，超過 140 公分按成人價收費。"
         ]
       },
       {
@@ -1098,7 +1111,8 @@
     ],
     "dateModified": "2026-12-11",
     "imageSrcSet": "/assets/dish-spicy-320.webp 320w, /assets/dish-spicy-640-perf.webp 640w, /assets/dish-spicy.webp 1024w",
-    "imageSizes": "(max-width: 760px) min(360px, calc(100vw - 36px)), (max-width: 1100px) 520px, (max-width: 1400px) 42vw, 560px"
+    "imageSizes": "(max-width: 760px) min(360px, calc(100vw - 36px)), (max-width: 1100px) 520px, (max-width: 1400px) 42vw, 560px",
+    "imageMobile": "/assets/dish-spicy-640-perf.webp"
   },
   "firstTime": {
     "path": "/zh-hant/first-time-hot-pot-calgary/",
@@ -1328,7 +1342,7 @@
       },
       {
         "question": "兒童火鍋自助如何收費？",
-        "answer": "身高 100cm 以下免費；100–140cm 為 $12.99；超過 140cm 按成人價收費。",
+        "answer": "身高未滿 100 公分免費，100–140 公分 $12.99，超過 140 公分按成人價收費。",
         "href": "/zh-hant/faq/",
         "label": "查看用餐資訊"
       },

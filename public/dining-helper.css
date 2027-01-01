@@ -41,7 +41,8 @@ body.poster-open .dining-helper, body:has([data-reservation-dialog]) .dining-hel
 @media (max-width: 560px) {
   .actions-at-bottom .reserve-sticky, .actions-at-bottom .dining-chat-launcher { visibility: hidden; pointer-events: none; }
   .dining-chat-ready .reserve-sticky-phone { display: none; }
-  .dining-chat-ready .reserve-sticky-book { opacity: 1; pointer-events: auto; transform: none; }
+  /* Keep the hero booking action unobstructed until the sticky bar is needed. */
+  .dining-chat-ready .reserve-sticky-book:not(.is-visible) { visibility: hidden; }
   .dining-helper .dining-chat-launcher { bottom: max(8px, env(safe-area-inset-bottom)); left: calc(58% + 6px); right: 14px; min-height: 46px; padding: 8px 10px; font-size: 15px !important; text-align: center; }
   .dining-chat-ready { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
 }

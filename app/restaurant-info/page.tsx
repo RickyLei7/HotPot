@@ -131,7 +131,7 @@ export default function RestaurantInfoPage() {
           <p className="eyebrow">Restaurant Information</p>
           <h1>Centre Street Japanese HotPot in Calgary</h1>
           <p className="hero-text">
-            Address, hours, menu highlights, prices, and reservation options in one place.
+            In Tuxedo Park, Calgary, $28.99 per adult gets you all-you-can-eat hot pot with your own pot and a choice of 15 soup bases. Snacks and drinks cost extra.
           </p>
         </div>
       </section>

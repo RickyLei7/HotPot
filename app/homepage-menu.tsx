@@ -26,7 +26,7 @@ export function HomepageMenu({ language }: { language: HomepageLanguage }) {
       ];
   const snackImages = [
     { src: "/assets/ayce-signature-fried-chicken-2026-09-21-320.webp", srcSet: "/assets/ayce-signature-fried-chicken-2026-09-21-224.webp 224w, /assets/ayce-signature-fried-chicken-2026-09-21-320.webp 320w, /assets/ayce-signature-fried-chicken-2026-09-21-480.webp 480w", height: 180 },
-    { src: "/assets/table-menu/takoyaki-320.webp", srcSet: "/assets/table-menu/takoyaki-320.webp 320w, /assets/table-menu/takoyaki-640.webp 640w", height: 240 },
+    { mobilePreview: true, src: "/assets/table-menu/takoyaki-320.webp", srcSet: "/assets/table-menu/takoyaki-320.webp 320w, /assets/table-menu/takoyaki-640.webp 640w", height: 240 },
     { src: "/assets/ayce-snacks/crispy-chicken-cutlet-320.webp", srcSet: "/assets/ayce-snacks/crispy-chicken-cutlet-200.webp 200w, /assets/ayce-snacks/crispy-chicken-cutlet-320.webp 320w" },
     { src: "/assets/ayce-snacks/golden-fried-buns-320.webp", srcSet: "/assets/ayce-snacks/golden-fried-buns-200.webp 200w, /assets/ayce-snacks/golden-fried-buns-320.webp 320w" },
     { src: "/assets/ayce-snacks/crispy-squid-legs-320.webp", srcSet: "/assets/ayce-snacks/crispy-squid-legs-200.webp 200w, /assets/ayce-snacks/crispy-squid-legs-320.webp 320w" },
@@ -71,7 +71,10 @@ export function HomepageMenu({ language }: { language: HomepageLanguage }) {
         <div className="snack-showcase">
           {content.ayce.snackNames.map((name, index) => (
             <article className={index === 0 ? "snack-card is-featured" : "snack-card"} key={name}>
-              <img src={snackImages[index].src} srcSet={snackImages[index].srcSet} sizes="(max-width: 760px) calc((100vw - 42px) / 2), (max-width: 1100px) calc((100vw - 74px) / 4), 220px" alt={name} width="320" height={snackImages[index].height ?? 220} loading="lazy" decoding="async" />
+              <picture>
+                {snackImages[index].mobilePreview && <source media="(max-width: 440px)" srcSet={snackImages[index].src} />}
+                <img src={snackImages[index].src} srcSet={snackImages[index].srcSet} sizes="(max-width: 760px) calc((100vw - 42px) / 2), (max-width: 1100px) calc((100vw - 74px) / 4), 220px" alt={name} width="320" height={snackImages[index].height ?? 220} loading="lazy" decoding="async" />
+              </picture>
               <h3>{name}</h3>
             </article>
           ))}
@@ -96,7 +99,7 @@ export function HomepageMenu({ language }: { language: HomepageLanguage }) {
           <Link className="text-action" href={isZh ? "/zh-hant/calgary-hot-pot-guide/" : "/calgary-hot-pot-guide/"}>{isZh ? "比較個人鍋與火鍋自助" : "Compare personal hot pot and AYCE"}</Link>
         </div>
         <a className="soup-preview-strip poster-thumbnail" href="#personal-menu-image">
-          <img src="/assets/personal-hot-pot-menu-full-480-perf.webp" srcSet="/assets/personal-hot-pot-menu-full-280.webp 280w, /assets/personal-hot-pot-menu-full-480-perf.webp 480w, /assets/personal-hot-pot-menu-full-560-preview.webp 560w, /assets/personal-hot-pot-menu-full-800-home.webp 800w, /assets/personal-hot-pot-menu-full.webp 1400w" sizes="(max-width: 560px) 258px, 478px" alt={isZh ? "鼎鑽火鍋完整個人火鍋菜單與 15 款湯底" : "Full personal hot pot menu with fifteen soup base choices at Centre Street Japanese HotPot"} width="1400" height="2096" loading="lazy" decoding="async" />
+          <picture><source media="(max-width: 560px)" srcSet="/assets/personal-hot-pot-menu-full-560-preview.webp" /><img src="/assets/personal-hot-pot-menu-full-480-perf.webp" srcSet="/assets/personal-hot-pot-menu-full-280.webp 280w, /assets/personal-hot-pot-menu-full-480-perf.webp 480w, /assets/personal-hot-pot-menu-full-560-preview.webp 560w, /assets/personal-hot-pot-menu-full-800-home.webp 800w, /assets/personal-hot-pot-menu-full.webp 1400w" sizes="(max-width: 560px) 258px, 478px" alt={isZh ? "鼎鑽火鍋完整個人火鍋菜單與 15 款湯底" : "Full personal hot pot menu with fifteen soup base choices at Centre Street Japanese HotPot"} width="1400" height="2096" loading="lazy" decoding="async" /></picture>
           <strong className="poster-open-label">{isZh ? "查看完整菜單" : "View full menu"}</strong>
         </a>
       </section>
@@ -108,7 +111,7 @@ export function HomepageMenu({ language }: { language: HomepageLanguage }) {
 
       <section id="beef-noodle" className="beef-noodle-feature">
         <a className="beef-noodle-feature-media poster-thumbnail" href="#beef-noodle-story-image">
-          <img src="/assets/taiwanese-beef-noodle-story-480-perf.webp" srcSet="/assets/taiwanese-beef-noodle-story-280.webp 280w, /assets/taiwanese-beef-noodle-story-480-perf.webp 480w, /assets/taiwanese-beef-noodle-story-560-preview.webp 560w, /assets/taiwanese-beef-noodle-story-720-home.webp 720w" sizes="(max-width: 560px) 250px, (max-width: 577px) 90vw, 520px" alt={content.beefNoodle.alt} width="1122" height="1402" loading="lazy" decoding="async" />
+          <picture><source media="(max-width: 560px)" srcSet="/assets/taiwanese-beef-noodle-story-480-perf.webp" /><img src="/assets/taiwanese-beef-noodle-story-480-perf.webp" srcSet="/assets/taiwanese-beef-noodle-story-280.webp 280w, /assets/taiwanese-beef-noodle-story-480-perf.webp 480w, /assets/taiwanese-beef-noodle-story-560-preview.webp 560w, /assets/taiwanese-beef-noodle-story-720-home.webp 720w" sizes="(max-width: 560px) 250px, (max-width: 577px) 90vw, 520px" alt={content.beefNoodle.alt} width="1122" height="1402" loading="lazy" decoding="async" /></picture>
           <strong className="poster-open-label">{isZh ? "查看完整圖片" : "View full image"}</strong>
         </a>
         <div className="beef-noodle-feature-copy">

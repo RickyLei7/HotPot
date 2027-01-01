@@ -219,7 +219,11 @@ try {
       const mobileInteraction = viewport.isMobile ? await page.evaluate(async () => {
         const sticky = document.querySelector(".reserve-sticky");
         const hero = document.querySelector(".hero, .page-hero, .ads-hero, .homepage-ayce, .localized-hero");
-        const stickyHiddenAtTop = sticky ? !sticky.classList.contains("is-visible") : false;
+        // The observer starts a fade after scroll restoration. Check the settled button.
+        if (sticky) await Promise.allSettled(sticky.getAnimations().map(animation => animation.finished));
+        const stickyHiddenAtTop = sticky && !sticky.classList.contains("is-visible") &&
+          (getComputedStyle(sticky).visibility === "hidden" || getComputedStyle(sticky).opacity === "0" ||
+            getComputedStyle(sticky).display === "none");
 
         const more = document.querySelector(".nav-more");
         const summary = more?.querySelector("summary");

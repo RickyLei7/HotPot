@@ -279,7 +279,7 @@ export default function AyceHotPotCalgaryPage() {
             </div>
           </article>
           <article>
-            <img src="/assets/table-menu/takoyaki-320.webp" srcSet="/assets/table-menu/takoyaki-320.webp 320w, /assets/table-menu/takoyaki-640.webp 640w" sizes="(max-width: 560px) 112px, (max-width: 1100px) 50vw, 33vw" alt="Takoyaki for AYCE snack upgrade in Calgary" width="320" height="240" loading="lazy" decoding="async" />
+            <picture><source media="(max-width: 560px)" srcSet="/assets/table-menu/takoyaki-320.webp" /><img src="/assets/table-menu/takoyaki-320.webp" srcSet="/assets/table-menu/takoyaki-320.webp 320w, /assets/table-menu/takoyaki-640.webp 640w" sizes="(max-width: 560px) 112px, (max-width: 1100px) 50vw, 33vw" alt="Takoyaki for AYCE snack upgrade in Calgary" width="320" height="240" loading="lazy" decoding="async" /></picture>
             <div>
               <h3>Takoyaki</h3>
               <p>Six-piece takoyaki with sauce and bonito flakes.</p>

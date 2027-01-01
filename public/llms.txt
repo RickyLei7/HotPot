@@ -3,7 +3,7 @@
 > Official restaurant facts for Centre Street Japanese HotPot in Calgary, Alberta, Canada. Taiwanese and Japanese-style individual hot pot, all-you-can-eat hot pot, Taiwanese snacks, rice and noodles, and milk tea.
 
 - [Official website](https://centrestjhotpot.ca/)
-Facts verified: 2026-11-05
+- [Booking, group seating and children’s prices](https://centrestjhotpot.ca/faq/)
 Currency: Canadian dollars (CAD).
 
 ## Restaurant and location
@@ -25,7 +25,7 @@ Currency: Canadian dollars (CAD).
 
 | Option | Price | Includes |
 | --- | --- | --- |
-| All-You-Can-Eat Hot Pot / 火鍋吃到飽 | $28.99 per adult | Includes one of 15 soup bases per diner. Snacks, drinks and tax are extra. AAA beef, lamb, pork or chicken ordered through the server. |
+| All-You-Can-Eat Hot Pot / 火鍋吃到飽 | $28.99 per adult | Includes one of 15 soup bases per diner. Snacks and drinks cost extra. AAA beef, lamb, pork or chicken ordered through the server. |
 | Personal Hot Pot / 個人火鍋 | $19.99 | One soup base, a large vegetable set, one meat and one rice or noodle side. |
 | 19 AYCE Snacks Upgrade / 19 款小吃任點升級 | +$5.99 per person | Optional upgrade for AYCE diners. Everyone at the same table must upgrade. |
 | Solo Hot Pot Combo / 單人套餐 | $24.99 | One personal hot pot and one drink. |
@@ -45,6 +45,8 @@ Currency: Canadian dollars (CAD).
 - Choose a date, number of guests and available time in the booking form.
 - Availability is live in the booking system; this document does not provide current table availability.
 - A pending request still needs restaurant approval. A reservation is confirmed only when the booking result says Confirmed.
+- Tables are fixed. Groups of 5 or more may be seated at separate tables. Seating requests are not guaranteed.
+- Confirmed tables are held for 10 minutes after the booked time.
 - For large groups, urgent changes or help with booking, call +1-403-455-3188.
 - 訂位結果顯示「已確認」才代表訂位成功；待確認的申請請等候餐廳確認，或在到店前致電。
 

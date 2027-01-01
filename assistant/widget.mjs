@@ -1,6 +1,6 @@
 // One shared chat UI for static pages and React routes. Opening never sends a request.
 export const chatRoutes = ['', 'menu', 'contact', 'ayce-hot-pot-calgary', 'zh-hant', 'zh-hant/menu', 'zh-hant/contact', 'zh-hant/ayce-hot-pot-calgary'];
-export const chatVersion = '20261109-stable-entry';
+export const chatVersion = '20270101-mobile';
 export function homeChatEntry(language = 'en') {
   return `<a class="home-chat-entry" href="#visit" data-chat-open aria-controls="dining-chat-panel" aria-expanded="false">${language === 'zh-Hant' ? '有問題？餐廳小幫手' : 'Questions? Chat with us'}</a>`;
 }

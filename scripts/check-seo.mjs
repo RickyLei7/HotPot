@@ -52,6 +52,7 @@ let links = 0, answers = 0;
 for (const url of urls) {
   const html = await documentFor(url);
   const title = clean(html.match(/<title>(.*?)<\/title>/s)?.[1] ?? '');
+  const description = clean(html.match(/<meta\s+name="description"\s+content="([^"]*)"/)?.[1] ?? '');
   assert.ok(title && !titles.has(title), `${url}: missing or duplicate title`);
   titles.add(title);
   const route = new URL(url).pathname;
@@ -60,14 +61,13 @@ for (const url of urls) {
     const source = await readFile(sourcePath, 'utf8');
     assert.equal(source.match(/\bcanonical:\s*"([^"]+)"/)?.[1], route, `${url}: source canonical differs from the published route`);
     assert.equal(source.match(/\btitle:\s*"([^"]+)"/)?.[1], title, `${url}: source and published titles differ`);
-    const description = clean(html.match(/<meta\s+name="description"\s+content="([^"]*)"/)?.[1] ?? '');
     assert.equal(source.match(/\bdescription:\s*"([^"]+)"/)?.[1], description, `${url}: source and published descriptions differ`);
   }
   if (route.startsWith('/zh-hant/')) {
     const source = zhPages.find(page => page.path === route);
     assert.ok(source, `${url}: missing Chinese page source`);
     assert.equal(title, source.title, `${url}: Chinese source and published titles differ`);
-    assert.equal(clean(html.match(/<meta\s+name="description"\s+content="([^"]*)"/)?.[1] ?? ''), source.description, `${url}: Chinese source and published descriptions differ`);
+    assert.equal(description, source.description, `${url}: Chinese source and published descriptions differ`);
   }
   if (html.includes('data-dining-helper')) assert.match(html, /<section\b[^>]*\bdata-dining-helper\b[^>]*\bdata-nosnippet(?:\s|=|>)/, `${url}: chat boilerplate can leak into search snippets`);
   assert.match(html, /<meta\s+name="description"\s+content="[^"]+"/s, `${url}: missing description`);
@@ -97,6 +97,10 @@ for (const url of urls) {
   for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     const schema = JSON.parse(json);
     for (const node of schema['@graph'] ?? [schema]) {
+      if (node['@type'] === 'WebPage' && (route === '/' || route === '/ayce-hot-pot-calgary/')) {
+        assert.equal(node.name, title, `${url}: structured title differs from the page title`);
+        assert.equal(node.description, description, `${url}: structured description differs from the meta description`);
+      }
       const restaurant = node['@type'] === 'Restaurant' ? node : node.about;
       if (restaurant?.hasMap) assert.equal(restaurant.hasMap, profileUrl, `${url}: incorrect Google Maps listing`);
       if (node['@type'] !== 'FAQPage') continue;
@@ -116,6 +120,12 @@ const menuSchema = [...menuHtml.matchAll(/<script type="application\/ld\+json">(
 const diningPrices = menuPrices(menuSchema);
 // Keep example totals for two adults in sync with the live menu, in cents.
 const pairTotals = [2 * diningPrices.personal, 2 * diningPrices.ayce, diningPrices.couple, 2 * (diningPrices.ayce + diningPrices.snacks)];
+const aycePage = await documentFor(origin + '/ayce-hot-pot-calgary/');
+const ayceAnswer = clean(aycePage.split('</head>')[1]);
+for (const amount of [pairTotals[1], pairTotals[3]]) {
+  const price = '$' + (amount / 100).toFixed(2);
+  assert.ok(ayceAnswer.includes(price), 'AYCE page must show the current total for two of ' + price);
+}
 for (const prefix of ['', 'zh-hant/']) {
   const guide = await documentFor(origin + '/' + prefix + 'calgary-hot-pot-guide/');
   const body = clean(guide.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '');

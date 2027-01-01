@@ -4,9 +4,9 @@ import Link from "next/link";
 import { SiteNav } from "../site-nav";
 
 export const metadata: Metadata = {
-  title: "All You Can Eat Hot Pot Calgary | $28.99 | Centre Street",
+  title: "$28.99 All-You-Can-Eat Hot Pot in Calgary | Centre Street",
   description:
-    "All-you-can-eat hot pot in Calgary for $28.99. Your own pot, 1 of 15 soup bases included, and AAA beef, lamb, pork or chicken. View menu & book online.",
+    "AYCE hot pot at Centre Street includes one of 15 broths, AAA beef, lamb, pork and chicken. See kids’ prices, the $5.99 snack upgrade and available times.",
   alternates: {
     canonical: "/ayce-hot-pot-calgary/",
     languages: {
@@ -16,9 +16,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "All You Can Eat Hot Pot Calgary | $28.99 | Centre Street",
+    title: "$28.99 All-You-Can-Eat Hot Pot in Calgary | Centre Street",
     description:
-      "All-you-can-eat hot pot in Calgary for $28.99. Your own pot, 1 of 15 soup bases included, and AAA beef, lamb, pork or chicken. View menu & book online.",
+      "AYCE hot pot at Centre Street includes one of 15 broths, AAA beef, lamb, pork and chicken. See kids’ prices, the $5.99 snack upgrade and available times.",
     url: "https://centrestjhotpot.ca/ayce-hot-pot-calgary/",
     images: ["/assets/ayce-menu-2026-08-25-fast-480.webp"],
   },
@@ -31,8 +31,8 @@ const ayceFaqs = [
     "Centre Street Japanese HotPot serves AYCE hot pot at 2213 Centre St N #2243, Calgary, AB T2E 2T4. Book online or call (403) 455-3188 for larger groups."
   ],
   [
-    "How much is all-you-can-eat hot pot?",
-    "All-You-Can-Eat Hot Pot is $28.99. Soup base is included, and meat is ordered through your server."
+    "How much is all-you-can-eat hot pot for two adults?",
+    "Two adults pay $57.98 for hot pot, including one broth each. With the optional 19-snack upgrade for both diners, the total is $69.96. Drinks are extra."
   ],
   [
     "What meats are included with AYCE hot pot?",
@@ -108,10 +108,10 @@ const ayceSchema = {
     {
       "@type": "WebPage",
       "@id": "https://centrestjhotpot.ca/ayce-hot-pot-calgary/#webpage",
-      dateModified: "2026-12-11",
-      name: "All You Can Eat Hot Pot Calgary | $28.99 | Centre Street",
+      dateModified: "2027-01-01",
+      name: "$28.99 All-You-Can-Eat Hot Pot in Calgary | Centre Street",
       description:
-        "All-you-can-eat hot pot in Calgary for $28.99. Your own pot, 1 of 15 soup bases included, and AAA beef, lamb, pork or chicken. View menu & book online.",
+        "AYCE hot pot at Centre Street includes one of 15 broths, AAA beef, lamb, pork and chicken. See kids’ prices, the $5.99 snack upgrade and available times.",
       url: "https://centrestjhotpot.ca/ayce-hot-pot-calgary/",
       about: [
         "AYCE hot pot Calgary",
@@ -171,7 +171,7 @@ export default function AyceHotPotCalgaryPage() {
           <p className="eyebrow">Centre Street · Tuxedo Park</p>
           <h1>All-You-Can-Eat Hot Pot in Calgary</h1>
           <p className="hero-text">
-            <strong>$28.99 per person · Soup base included.</strong> Choose 1 of 15 soup bases and order AAA beef, lamb, pork or chicken through your server.
+            <strong>$28.99 per adult · Soup base included.</strong> Everyone gets their own pot. Choose from 15 broths, then order AAA beef, lamb, pork or chicken through your server.
           </p>
           <div className="hero-actions">
             <a className="primary-action" href="https://reservation.centrestjhotpot.ca/book" data-track-label="online_booking" aria-haspopup="dialog" data-reservation-launcher>
@@ -190,11 +190,11 @@ export default function AyceHotPotCalgaryPage() {
 
       <section className="ayce-promo" id="ayce-details">
         <div className="ayce-copy">
-          <p className="eyebrow">All-you-can-eat hot pot</p>
-          <h2>What the $28.99 AYCE Includes</h2>
+          <p className="eyebrow">AYCE menu</p>
+          <h2>What $28.99 includes</h2>
           <p>
-            Choose your soup base and order AAA beef, lamb, pork or chicken through your server.
-            Meat is served in 100 g portions.
+            Try sukiyaki while a friend picks spicy or tomato broth. See all <Link href="/menu/#soup-bases">15 soup bases</Link>.
+            Ask your server for more meat in 100 g portions. Drinks and the snack upgrade are extra.
           </p>
           <p><strong>Children’s prices by height.</strong> Under 100 cm: free. 100–140 cm: $12.99. Over 140 cm: adult price.</p>
           <div className="combo-price-grid">
